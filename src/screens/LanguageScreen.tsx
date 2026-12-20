@@ -68,27 +68,27 @@ export const LanguageScreen: React.FC<LanguageScreenProps> = ({
             className="absolute -top-6 w-56 h-56 rounded-full pointer-events-none"
             style={{
               background:
-                'radial-gradient(circle, rgba(0,229,160,0.12) 0%, rgba(5,13,18,0) 70%)',
+                'radial-gradient(circle, rgb(var(--imme-accent) / 0.12) 0%, rgb(var(--imme-bg) / 0) 70%)',
             }}
           />
 
           <ImmeLogo size="lg" glow showTagline withCycleRing />
 
-          <div className="mt-7 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#10252B] border border-[#254047] text-[11px] font-medium text-[#00E5A0]">
+          <div className="mt-7 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-imme-card border border-imme-border text-[11px] font-medium text-imme-accent">
             <Globe className="w-3.5 h-3.5" />
             {activeCopy.badge}
           </div>
 
-          <h1 className="text-[26px] font-bold text-[#F5F8FA] mt-3 leading-tight tracking-tight">
+          <h1 className="text-[26px] font-bold text-imme-text mt-3 leading-tight tracking-tight">
             {activeCopy.heading}
           </h1>
-          <p className="text-[13px] text-[#94A8AE] mt-1">
+          <p className="text-[13px] text-imme-text2 mt-1">
             English · Français · Español
           </p>
         </div>
 
         {/* Language Selection Card */}
-        <div className="my-6 bg-[#091B20]/90 border border-[#254047] rounded-[22px] p-5 shadow-[0_16px_48px_rgba(0,0,0,0.45)] space-y-4">
+        <div className="my-6 bg-imme-secondary/90 border border-imme-border rounded-[22px] p-5 shadow-[0_16px_48px_rgb(var(--imme-shadow-tint)/0.45)] space-y-4">
           <LanguageSelector
             value={selected}
             onChange={(lang) => {
@@ -99,7 +99,7 @@ export const LanguageScreen: React.FC<LanguageScreenProps> = ({
           />
 
           {error && (
-            <div className="p-3 rounded-[12px] bg-[#E78F89]/10 border border-[#E78F89]/40 text-[12px] text-[#E78F89]">
+            <div className="p-3 rounded-[12px] bg-imme-danger/10 border border-imme-danger/40 text-[12px] text-imme-danger">
               {error}
             </div>
           )}
@@ -109,8 +109,8 @@ export const LanguageScreen: React.FC<LanguageScreenProps> = ({
             onClick={handleContinue}
             className={`w-full min-h-[52px] rounded-[12px] font-semibold text-[15px] flex items-center justify-center gap-2 transition ${
               selected
-                ? 'bg-[#00E5A0] text-[#050D12] shadow-[0_0_24px_rgba(0,229,160,0.28)] active:scale-[0.98]'
-                : 'bg-[#19363D] text-[#F5F8FA] border border-[#254047]'
+                ? 'bg-imme-accent text-imme-on-accent shadow-[0_0_24px_rgb(var(--imme-accent)/0.28)] active:scale-[0.98]'
+                : 'bg-imme-elevated text-imme-text border border-imme-border'
             }`}
           >
             {activeCopy.cta}
@@ -120,8 +120,8 @@ export const LanguageScreen: React.FC<LanguageScreenProps> = ({
 
         {/* Bottom Footer */}
         <div className="flex flex-col items-center gap-1.5 pt-2">
-          <div className="w-10 h-[1px] bg-[#254047]" />
-          <p className="text-[11px] font-medium tracking-[0.14em] uppercase text-[#647C85]">
+          <div className="w-10 h-[1px] bg-imme-border" />
+          <p className="text-[11px] font-medium tracking-[0.14em] uppercase text-imme-muted">
             {activeCopy.footer}
           </p>
         </div>

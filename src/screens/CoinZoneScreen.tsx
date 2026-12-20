@@ -49,7 +49,7 @@ export const CoinZoneScreen: React.FC<CoinZoneScreenProps> = ({
       }
     >
       <div className="pt-4 space-y-4 pb-6">
-        <div className="bg-[#10252B] border border-[#254047] rounded-[16px] p-4 flex flex-col items-center">
+        <div className="bg-imme-card border border-imme-border rounded-[16px] p-4 flex flex-col items-center">
           <CoinWheel
             selectedZone={currentZone}
             onSelectZone={handleSelectZone}
@@ -57,17 +57,17 @@ export const CoinZoneScreen: React.FC<CoinZoneScreenProps> = ({
             centerTitle={`${t.coin.wheelPrefix} ${currentZone}`}
             centerSubtitle={t.coin.tapZone}
           />
-          <p className="text-[11px] text-[#94A8AE] mt-2 text-center">
+          <p className="text-[11px] text-imme-text2 mt-2 text-center">
             {t.coin.wheelHint}
           </p>
         </div>
 
         {/* Simulated AI Suggestion Explanation */}
         {aiExplanation && suggestedZone === currentZone && (
-          <div className="p-3.5 rounded-[12px] bg-[#091B20] border border-[#00E5A0]/35 flex items-start gap-2.5">
-            <Sparkles className="w-4 h-4 text-[#00E5A0] shrink-0 mt-0.5" />
-            <div className="text-[12px] text-[#94A8AE] leading-relaxed">
-              <span className="font-semibold text-[#00E5A0]">{t.coin.aiSuggestion} </span>
+          <div className="p-3.5 rounded-[12px] bg-imme-secondary border border-imme-accent/35 flex items-start gap-2.5">
+            <Sparkles className="w-4 h-4 text-imme-accent shrink-0 mt-0.5" />
+            <div className="text-[12px] text-imme-text2 leading-relaxed">
+              <span className="font-semibold text-imme-accent">{t.coin.aiSuggestion} </span>
               {aiExplanation}
             </div>
           </div>
@@ -85,7 +85,7 @@ export const CoinZoneScreen: React.FC<CoinZoneScreenProps> = ({
           <button
             type="button"
             onClick={() => onConfirmZone(currentZone)}
-            className="w-full min-h-[52px] rounded-[12px] bg-[#00E5A0] text-[#050D12] font-semibold text-[15px] shadow-[0_0_20px_rgba(0,229,160,0.28)] active:scale-[0.98] transition"
+            className="w-full min-h-[52px] rounded-[12px] bg-imme-accent text-imme-on-accent font-semibold text-[15px] shadow-[0_0_20px_rgb(var(--imme-accent)/0.28)] active:scale-[0.98] transition"
           >
             {formatTemplate(t.coin.confirmZone, { id: currentZone })}
           </button>
@@ -94,14 +94,14 @@ export const CoinZoneScreen: React.FC<CoinZoneScreenProps> = ({
             <button
               type="button"
               onClick={() => setShowAllZones(!showAllZones)}
-              className="min-h-[46px] rounded-[12px] bg-[#10252B] border border-[#254047] text-[13px] font-medium text-[#F5F8FA] hover:border-[#00E5A0]/50"
+              className="min-h-[46px] rounded-[12px] bg-imme-card border border-imme-border text-[13px] font-medium text-imme-text hover:border-imme-accent/50"
             >
               {showAllZones ? t.coin.hideList : t.coin.changeZone}
             </button>
             <button
               type="button"
               onClick={() => setShowAllZones(true)}
-              className="min-h-[46px] rounded-[12px] bg-[#10252B] border border-[#254047] text-[13px] font-medium text-[#00E5A0] hover:border-[#00E5A0]/50"
+              className="min-h-[46px] rounded-[12px] bg-imme-card border border-imme-border text-[13px] font-medium text-imme-accent hover:border-imme-accent/50"
             >
               {t.coin.selectManually}
             </button>
@@ -111,7 +111,7 @@ export const CoinZoneScreen: React.FC<CoinZoneScreenProps> = ({
         {/* All 8 Developmental Zones List */}
         {showAllZones && (
           <div className="space-y-3 pt-2">
-            <h3 className="text-[14px] font-semibold text-[#94A8AE]">
+            <h3 className="text-[14px] font-semibold text-imme-text2">
               {t.coin.allZones}
             </h3>
             {DEVELOPMENTAL_ZONES.map((zone) => (

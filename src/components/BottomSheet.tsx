@@ -26,20 +26,20 @@ export const BottomSheet: React.FC<BottomSheetProps> = ({
   if (!isOpen) return null;
 
   return (
-    <div className="absolute inset-0 z-50 flex items-end justify-center bg-[#02070A]/75 backdrop-blur-sm">
+    <div className="absolute inset-0 z-50 flex items-end justify-center bg-imme-outer/75 backdrop-blur-sm">
       <div className="absolute inset-0" onClick={onClose} />
-      <div className="relative z-10 w-full max-h-[85%] bg-[#091B20] border-t border-[#254047] rounded-t-[24px] flex flex-col shadow-[0_-12px_40px_rgba(0,0,0,0.7)]">
+      <div className="relative z-10 w-full max-h-[85%] bg-imme-secondary border-t border-imme-border rounded-t-[24px] flex flex-col shadow-[0_-12px_40px_rgb(var(--imme-shadow-tint)/0.7)]">
         <div className="flex justify-center pt-3 pb-1">
-          <div className="w-10 h-1 rounded-full bg-[#254047]" />
+          <div className="w-10 h-1 rounded-full bg-imme-border" />
         </div>
         {title && (
-          <div className="px-5 py-3 flex items-center justify-between border-b border-[#254047]/60">
-            <h3 className="text-[17px] font-semibold text-[#F5F8FA]">{title}</h3>
+          <div className="px-5 py-3 flex items-center justify-between border-b border-imme-border/60">
+            <h3 className="text-[17px] font-semibold text-imme-text">{title}</h3>
             <button
               type="button"
               onClick={onClose}
               aria-label="Close"
-              className="w-10 h-10 -mr-2 rounded-[12px] flex items-center justify-center text-[#94A8AE] hover:text-[#F5F8FA] hover:bg-[#10252B]"
+              className="w-10 h-10 -mr-2 rounded-[12px] flex items-center justify-center text-imme-text2 hover:text-imme-text hover:bg-imme-card"
             >
               <X className="w-5 h-5" />
             </button>

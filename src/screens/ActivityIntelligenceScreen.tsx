@@ -29,6 +29,7 @@ import {
   getTodayDateStr,
 } from '../utils/timeUtils';
 import { formatTemplate, useI18n } from '../i18n/I18nContext';
+import { getReadableAccent, useTheme } from '../data/themes';
 
 interface ActivityIntelligenceScreenProps {
   activities: ActivityRecord[];
@@ -42,6 +43,7 @@ export const ActivityIntelligenceScreen: React.FC<ActivityIntelligenceScreenProp
   onLogActivity,
 }) => {
   const { t, language } = useI18n();
+  const { isLight } = useTheme();
   const [period, setPeriod] = useState<TimePeriodFilter>('Week');
   const [customStart, setCustomStart] = useState(getOffsetDateStr(-14));
   const [customEnd, setCustomEnd] = useState(getTodayDateStr());
@@ -90,20 +92,20 @@ export const ActivityIntelligenceScreen: React.FC<ActivityIntelligenceScreenProp
     >
       <div className="pt-4 space-y-5">
         <div>
-          <h1 className="text-[24px] font-bold text-[#F5F8FA]">
+          <h1 className="text-[24px] font-bold text-imme-text">
             {t.intelligence.title}
           </h1>
-          <p className="text-[13px] text-[#94A8AE] mt-1">
+          <p className="text-[13px] text-imme-text2 mt-1">
             {t.intelligence.subtitle}
           </p>
         </div>
 
         {/* The Objective */}
-        <div className="bg-[#091B20] border border-[#00E5A0]/30 rounded-[14px] p-3.5 space-y-1">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#00E5A0]">
+        <div className="bg-imme-secondary border border-imme-accent/30 rounded-[14px] p-3.5 space-y-1">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-imme-accent">
             {t.brand.objectiveLabel}
           </p>
-          <p className="text-[12.5px] text-[#F5F8FA] leading-relaxed">
+          <p className="text-[12.5px] text-imme-text leading-relaxed">
             {t.brand.objectiveText}
           </p>
         </div>
@@ -122,27 +124,27 @@ export const ActivityIntelligenceScreen: React.FC<ActivityIntelligenceScreenProp
         />
 
         {period === 'Custom' && (
-          <div className="grid grid-cols-2 gap-2.5 bg-[#10252B] border border-[#254047] rounded-[14px] p-3">
+          <div className="grid grid-cols-2 gap-2.5 bg-imme-card border border-imme-border rounded-[14px] p-3">
             <div>
-              <label className="block text-[11px] text-[#94A8AE] mb-1">
+              <label className="block text-[11px] text-imme-text2 mb-1">
                 {t.intelligence.from}
               </label>
               <input
                 type="date"
                 value={customStart}
                 onChange={(e) => setCustomStart(e.target.value)}
-                className="w-full h-10 px-2.5 rounded-[10px] bg-[#091B20] border border-[#254047] text-[12px] text-[#F5F8FA]"
+                className="w-full h-10 px-2.5 rounded-[10px] bg-imme-secondary border border-imme-border text-[12px] text-imme-text"
               />
             </div>
             <div>
-              <label className="block text-[11px] text-[#94A8AE] mb-1">
+              <label className="block text-[11px] text-imme-text2 mb-1">
                 {t.intelligence.to}
               </label>
               <input
                 type="date"
                 value={customEnd}
                 onChange={(e) => setCustomEnd(e.target.value)}
-                className="w-full h-10 px-2.5 rounded-[10px] bg-[#091B20] border border-[#254047] text-[12px] text-[#F5F8FA]"
+                className="w-full h-10 px-2.5 rounded-[10px] bg-imme-secondary border border-imme-border text-[12px] text-imme-text"
               />
             </div>
           </div>
@@ -152,7 +154,7 @@ export const ActivityIntelligenceScreen: React.FC<ActivityIntelligenceScreenProp
         <div className="flex items-center gap-2.5 min-w-0">
           <label
             htmlFor="intel-dz-filter"
-            className="text-[12px] font-medium text-[#94A8AE] shrink-0"
+            className="text-[12px] font-medium text-imme-text2 shrink-0"
           >
             {t.intelligence.zoneFilterLabel}
           </label>
@@ -192,11 +194,11 @@ export const ActivityIntelligenceScreen: React.FC<ActivityIntelligenceScreenProp
         ) : (
           <>
             {/* Analysis 1 — Time Distribution */}
-            <section className="bg-[#10252B] border border-[#254047] rounded-[16px] p-4">
-              <h2 className="text-[16px] font-semibold text-[#F5F8FA] mb-1">
+            <section className="bg-imme-card border border-imme-border rounded-[16px] p-4">
+              <h2 className="text-[16px] font-semibold text-imme-text mb-1">
                 {t.intelligence.s1Title}
               </h2>
-              <p className="text-[12px] text-[#94A8AE] mb-4">
+              <p className="text-[12px] text-imme-text2 mb-4">
                 {t.intelligence.s1Desc}
               </p>
               <DonutChart
@@ -211,15 +213,15 @@ export const ActivityIntelligenceScreen: React.FC<ActivityIntelligenceScreenProp
             </section>
 
             {/* Analysis 2 — C.O.I.N. */}
-            <section className="bg-[#10252B] border border-[#254047] rounded-[16px] p-4 space-y-4">
+            <section className="bg-imme-card border border-imme-border rounded-[16px] p-4 space-y-4">
               <div>
                 <div className="flex items-center justify-between">
-                  <h2 className="text-[16px] font-semibold text-[#F5F8FA]">
+                  <h2 className="text-[16px] font-semibold text-imme-text">
                     {t.intelligence.s2Title}
                   </h2>
-                  <span className="text-[11px] text-[#00E5A0]">{t.intelligence.sleepExcluded}</span>
+                  <span className="text-[11px] text-imme-accent">{t.intelligence.sleepExcluded}</span>
                 </div>
-                <p className="text-[12px] text-[#94A8AE] mt-0.5">
+                <p className="text-[12px] text-imme-text2 mt-0.5">
                   {t.intelligence.s2Desc}
                 </p>
               </div>
@@ -244,18 +246,18 @@ export const ActivityIntelligenceScreen: React.FC<ActivityIntelligenceScreenProp
                     return (
                       <div
                         key={item.zoneId}
-                        className="flex items-center justify-between text-[12px] py-1.5 border-b border-[#254047]/50 last:border-0"
+                        className="flex items-center justify-between text-[12px] py-1.5 border-b border-imme-border/50 last:border-0"
                       >
                         <div className="flex items-center gap-2 min-w-0">
                           <span
                             className="w-2.5 h-2.5 rounded-full shrink-0"
                             style={{ backgroundColor: meta.color }}
                           />
-                          <span className="text-[#F5F8FA] truncate">
+                          <span className="text-imme-text truncate">
                             {t.coin.wheelPrefix} {meta.id} · {zName}
                           </span>
                         </div>
-                        <span className="text-[#94A8AE] shrink-0 tabular-nums ml-2">
+                        <span className="text-imme-text2 shrink-0 tabular-nums ml-2">
                           {item.count}× · {formatDuration(item.minutes, language)} ({pct}%)
                         </span>
                       </div>
@@ -265,11 +267,11 @@ export const ActivityIntelligenceScreen: React.FC<ActivityIntelligenceScreenProp
             </section>
 
             {/* Analysis 3 — Brain · Mind · Body */}
-            <section className="bg-[#10252B] border border-[#254047] rounded-[16px] p-4">
-              <h2 className="text-[16px] font-semibold text-[#F5F8FA] mb-1">
+            <section className="bg-imme-card border border-imme-border rounded-[16px] p-4">
+              <h2 className="text-[16px] font-semibold text-imme-text mb-1">
                 {t.intelligence.s3Title}
               </h2>
-              <p className="text-[12px] text-[#94A8AE] mb-3.5">
+              <p className="text-[12px] text-imme-text2 mb-3.5">
                 {t.intelligence.s3Desc}
               </p>
               <BarChart
@@ -284,7 +286,7 @@ export const ActivityIntelligenceScreen: React.FC<ActivityIntelligenceScreenProp
                     label: t.cms1.items.Mind.label,
                     value: stats.bmbCounts.Mind,
                     displayValue: `${stats.bmbCounts.Mind} ${t.common.activities}`,
-                    color: '#00BFA5',
+                    color: 'rgb(var(--imme-accent2))',
                   },
                   {
                     label: t.cms1.items.Body.label,
@@ -298,11 +300,11 @@ export const ActivityIntelligenceScreen: React.FC<ActivityIntelligenceScreenProp
             </section>
 
             {/* Analysis 4 — Childlike · Teenlike · Adultlike */}
-            <section className="bg-[#10252B] border border-[#254047] rounded-[16px] p-4">
-              <h2 className="text-[16px] font-semibold text-[#F5F8FA] mb-1">
+            <section className="bg-imme-card border border-imme-border rounded-[16px] p-4">
+              <h2 className="text-[16px] font-semibold text-imme-text mb-1">
                 {t.intelligence.s4Title}
               </h2>
-              <p className="text-[12px] text-[#94A8AE] mb-3.5">
+              <p className="text-[12px] text-imme-text2 mb-3.5">
                 {formatTemplate(t.intelligence.s4Desc, {
                   n: stats.ageExperienceAvg.sampleCount,
                 })}
@@ -325,7 +327,7 @@ export const ActivityIntelligenceScreen: React.FC<ActivityIntelligenceScreenProp
                     label: t.cms2.items.Adultlike.label,
                     value: stats.ageExperienceAvg.adultlike,
                     displayValue: `${stats.ageExperienceAvg.adultlike}%`,
-                    color: '#00E5A0',
+                    color: 'rgb(var(--imme-accent))',
                   },
                 ]}
                 maxValue={100}
@@ -333,16 +335,16 @@ export const ActivityIntelligenceScreen: React.FC<ActivityIntelligenceScreenProp
             </section>
 
             {/* Analysis 5 — Five Senses */}
-            <section className="bg-[#10252B] border border-[#254047] rounded-[16px] p-4">
-              <h2 className="text-[16px] font-semibold text-[#F5F8FA] mb-1">
+            <section className="bg-imme-card border border-imme-border rounded-[16px] p-4">
+              <h2 className="text-[16px] font-semibold text-imme-text mb-1">
                 {t.intelligence.s5Title}
               </h2>
-              <p className="text-[12px] text-[#94A8AE] mb-3.5">
+              <p className="text-[12px] text-imme-text2 mb-3.5">
                 {t.intelligence.s5Desc}
               </p>
               <BarChart
                 data={[
-                  { label: t.cms4.items.Sound.label, value: stats.sensesCounts.Sound, displayValue: `${stats.sensesCounts.Sound}×`, color: '#00E5A0' },
+                  { label: t.cms4.items.Sound.label, value: stats.sensesCounts.Sound, displayValue: `${stats.sensesCounts.Sound}×`, color: 'rgb(var(--imme-accent))' },
                   { label: t.cms4.items.Scent.label, value: stats.sensesCounts.Scent, displayValue: `${stats.sensesCounts.Scent}×`, color: '#65A775' },
                   { label: t.cms4.items.Sight.label, value: stats.sensesCounts.Sight, displayValue: `${stats.sensesCounts.Sight}×`, color: '#80B9E9' },
                   { label: t.cms4.items.Taste.label, value: stats.sensesCounts.Taste, displayValue: `${stats.sensesCounts.Taste}×`, color: '#F0C85D' },
@@ -353,22 +355,22 @@ export const ActivityIntelligenceScreen: React.FC<ActivityIntelligenceScreenProp
             </section>
 
             {/* Analysis 6 — Emotional Experience */}
-            <section className="bg-[#10252B] border border-[#254047] rounded-[16px] p-4">
-              <h2 className="text-[16px] font-semibold text-[#F5F8FA] mb-1">
+            <section className="bg-imme-card border border-imme-border rounded-[16px] p-4">
+              <h2 className="text-[16px] font-semibold text-imme-text mb-1">
                 {t.intelligence.s6Title}
               </h2>
-              <p className="text-[12px] text-[#94A8AE] mb-3">
+              <p className="text-[12px] text-imme-text2 mb-3">
                 {t.intelligence.s6Desc}
               </p>
               <LineChart series={stats.emotionSeries} />
             </section>
 
             {/* Analysis 7 — Awareness */}
-            <section className="bg-[#10252B] border border-[#254047] rounded-[16px] p-4">
-              <h2 className="text-[16px] font-semibold text-[#F5F8FA] mb-1">
+            <section className="bg-imme-card border border-imme-border rounded-[16px] p-4">
+              <h2 className="text-[16px] font-semibold text-imme-text mb-1">
                 {t.intelligence.s7Title}
               </h2>
-              <p className="text-[12px] text-[#94A8AE] mb-3.5">
+              <p className="text-[12px] text-imme-text2 mb-3.5">
                 {t.intelligence.s7Desc}
               </p>
               <BarChart
@@ -377,13 +379,13 @@ export const ActivityIntelligenceScreen: React.FC<ActivityIntelligenceScreenProp
                     label: 'mindLESS',
                     value: stats.awarenessCounts.mindLESS,
                     displayValue: `${stats.awarenessCounts.mindLESS} ${t.common.activities}`,
-                    color: '#94A8AE',
+                    color: 'rgb(var(--imme-text2))',
                   },
                   {
                     label: 'MINDfull',
                     value: stats.awarenessCounts.MINDfull,
                     displayValue: `${stats.awarenessCounts.MINDfull} ${t.common.activities}`,
-                    color: '#00BFA5',
+                    color: 'rgb(var(--imme-accent2))',
                   },
                 ]}
                 maxValue={Math.max(1, stats.wakingActivities.length)}
@@ -391,26 +393,26 @@ export const ActivityIntelligenceScreen: React.FC<ActivityIntelligenceScreenProp
             </section>
 
             {/* Analysis 8 — People and Environment */}
-            <section className="bg-[#10252B] border border-[#254047] rounded-[16px] p-4 space-y-4">
+            <section className="bg-imme-card border border-imme-border rounded-[16px] p-4 space-y-4">
               <div>
-                <h2 className="text-[16px] font-semibold text-[#F5F8FA]">
+                <h2 className="text-[16px] font-semibold text-imme-text">
                   {t.intelligence.s8Title}
                 </h2>
-                <p className="text-[12px] text-[#94A8AE] mt-0.5">
+                <p className="text-[12px] text-imme-text2 mt-0.5">
                   {t.intelligence.s8Desc}
                 </p>
               </div>
 
               <div className="grid grid-cols-2 gap-2.5">
-                <div className="p-3 rounded-[12px] bg-[#091B20] border border-[#254047]">
-                  <span className="text-[11px] text-[#94A8AE]">{t.intelligence.alone}</span>
-                  <p className="text-[20px] font-bold text-[#F5F8FA] mt-0.5">
+                <div className="p-3 rounded-[12px] bg-imme-secondary border border-imme-border">
+                  <span className="text-[11px] text-imme-text2">{t.intelligence.alone}</span>
+                  <p className="text-[20px] font-bold text-imme-text mt-0.5">
                     {stats.peopleStats.aloneCount}
                   </p>
                 </div>
-                <div className="p-3 rounded-[12px] bg-[#091B20] border border-[#254047]">
-                  <span className="text-[11px] text-[#94A8AE]">{t.intelligence.withOthers}</span>
-                  <p className="text-[20px] font-bold text-[#00E5A0] mt-0.5">
+                <div className="p-3 rounded-[12px] bg-imme-secondary border border-imme-border">
+                  <span className="text-[11px] text-imme-text2">{t.intelligence.withOthers}</span>
+                  <p className="text-[20px] font-bold text-imme-accent mt-0.5">
                     {stats.peopleStats.withOthersCount}
                   </p>
                 </div>
@@ -418,17 +420,17 @@ export const ActivityIntelligenceScreen: React.FC<ActivityIntelligenceScreenProp
 
               {stats.peopleStats.relationships.length > 0 && (
                 <div>
-                  <p className="text-[12px] font-medium text-[#94A8AE] mb-2">
+                  <p className="text-[12px] font-medium text-imme-text2 mb-2">
                     {t.intelligence.frequentRelationships}
                   </p>
                   <div className="flex flex-wrap gap-1.5">
                     {stats.peopleStats.relationships.map((r) => (
                       <span
                         key={r.relationship}
-                        className="px-2.5 py-1 rounded-[10px] bg-[#091B20] border border-[#254047] text-[12px] text-[#F5F8FA]"
+                        className="px-2.5 py-1 rounded-[10px] bg-imme-secondary border border-imme-border text-[12px] text-imme-text"
                       >
                         {t.people.relationships[r.relationship]}:{' '}
-                        <strong className="text-[#00E5A0]">{r.count}</strong>
+                        <strong className="text-imme-accent">{r.count}</strong>
                       </span>
                     ))}
                   </div>
@@ -437,17 +439,17 @@ export const ActivityIntelligenceScreen: React.FC<ActivityIntelligenceScreenProp
 
               {stats.environmentStats.types.length > 0 && (
                 <div>
-                  <p className="text-[12px] font-medium text-[#94A8AE] mb-2">
+                  <p className="text-[12px] font-medium text-imme-text2 mb-2">
                     {t.intelligence.frequentEnvironments}
                   </p>
                   <div className="flex flex-wrap gap-1.5 mb-2">
                     {stats.environmentStats.types.map((envT) => (
                       <span
                         key={envT.type}
-                        className="px-2.5 py-1 rounded-[10px] bg-[#091B20] border border-[#254047] text-[12px] text-[#F5F8FA]"
+                        className="px-2.5 py-1 rounded-[10px] bg-imme-secondary border border-imme-border text-[12px] text-imme-text"
                       >
                         {t.environment.types[envT.type as keyof typeof t.environment.types] ?? envT.type}:{' '}
-                        <strong className="text-[#00BFA5]">{envT.count}</strong>
+                        <strong className="text-imme-accent2">{envT.count}</strong>
                       </span>
                     ))}
                   </div>
@@ -455,7 +457,7 @@ export const ActivityIntelligenceScreen: React.FC<ActivityIntelligenceScreenProp
                     {stats.environmentStats.places.map((p) => (
                       <div
                         key={p.place}
-                        className="flex items-center justify-between text-[12px] text-[#94A8AE]"
+                        className="flex items-center justify-between text-[12px] text-imme-text2"
                       >
                         <span className="truncate">{p.place}</span>
                         <span>{p.count}×</span>
@@ -467,17 +469,17 @@ export const ActivityIntelligenceScreen: React.FC<ActivityIntelligenceScreenProp
             </section>
 
             {/* Analysis 9 — Intellectual & Mental Weighing Scale (Side-by-Side) */}
-            <section className="bg-[#10252B] border border-[#254047] rounded-[16px] p-4 space-y-4">
+            <section className="bg-imme-card border border-imme-border rounded-[16px] p-4 space-y-4">
               <div>
                 <div className="flex items-start justify-between gap-2">
-                  <h2 className="text-[16px] font-semibold text-[#F5F8FA]">
+                  <h2 className="text-[16px] font-semibold text-imme-text">
                     {t.intelligence.s9Title}
                   </h2>
-                  <span className="text-[11px] text-[#00E5A0] whitespace-nowrap shrink-0 pt-0.5">
+                  <span className="text-[11px] text-imme-accent whitespace-nowrap shrink-0 pt-0.5">
                     {t.intelligence.scaleBadge}
                   </span>
                 </div>
-                <p className="text-[12px] text-[#94A8AE] mt-0.5">
+                <p className="text-[12px] text-imme-text2 mt-0.5">
                   {formatTemplate(t.intelligence.s9Desc, {
                     n: stats.contributionsStats.sampleCount,
                   })}
@@ -485,48 +487,54 @@ export const ActivityIntelligenceScreen: React.FC<ActivityIntelligenceScreenProp
               </div>
 
               {stats.contributionsStats.sampleCount === 0 ? (
-                <p className="text-[13px] text-[#647C85] py-4 text-center">
+                <p className="text-[13px] text-imme-muted py-4 text-center">
                   {t.intelligence.s9Empty}
                 </p>
               ) : (
                 <>
                   {/* Side-by-Side Summary Cards */}
                   <div className="grid grid-cols-2 gap-2.5">
-                    <div className="p-3 rounded-[12px] bg-[#091B20] border border-[#80B9E9]/35">
-                      <span className="text-[11px] text-[#94A8AE] block">
+                    <div className="p-3 rounded-[12px] bg-imme-secondary border border-[#80B9E9]/35">
+                      <span className="text-[11px] text-imme-text2 block">
                         {t.intelligence.iAvg}
                       </span>
-                      <p className="text-[22px] font-bold text-[#80B9E9] mt-0.5 tabular-nums">
+                      <p
+                        className="text-[22px] font-bold mt-0.5 tabular-nums"
+                        style={{ color: getReadableAccent('#80B9E9', isLight) }}
+                      >
                         {stats.contributionsStats.avgI}
-                        <span className="text-[12px] text-[#647C85] font-normal"> / 9</span>
+                        <span className="text-[12px] text-imme-muted font-normal"> / 9</span>
                       </p>
-                      <span className="text-[11px] text-[#647C85] tabular-nums">
+                      <span className="text-[11px] text-imme-muted tabular-nums">
                         {stats.contributionsStats.totalI} {t.intelligence.pts} ({stats.contributionsStats.shareI}%)
                       </span>
                     </div>
 
-                    <div className="p-3 rounded-[12px] bg-[#091B20] border border-[#00E5A0]/35">
-                      <span className="text-[11px] text-[#94A8AE] block">
+                    <div className="p-3 rounded-[12px] bg-imme-secondary border border-imme-accent/35">
+                      <span className="text-[11px] text-imme-text2 block">
                         {t.intelligence.mAvg}
                       </span>
-                      <p className="text-[22px] font-bold text-[#00E5A0] mt-0.5 tabular-nums">
+                      <p className="text-[22px] font-bold text-imme-accent mt-0.5 tabular-nums">
                         {stats.contributionsStats.avgM}
-                        <span className="text-[12px] text-[#647C85] font-normal"> / 9</span>
+                        <span className="text-[12px] text-imme-muted font-normal"> / 9</span>
                       </p>
-                      <span className="text-[11px] text-[#647C85] tabular-nums">
+                      <span className="text-[11px] text-imme-muted tabular-nums">
                         {stats.contributionsStats.totalM} {t.intelligence.pts} ({stats.contributionsStats.shareM}%)
                       </span>
                     </div>
                   </div>
 
                   {/* Center-Outward Average Mirror Bar */}
-                  <div className="p-3 rounded-[12px] bg-[#091B20] border border-[#254047] space-y-2">
+                  <div className="p-3 rounded-[12px] bg-imme-secondary border border-imme-border space-y-2">
                     <div className="flex items-center justify-between text-[11px] tabular-nums">
-                      <span className="font-semibold text-[#80B9E9]">
+                      <span
+                        className="font-semibold"
+                        style={{ color: getReadableAccent('#80B9E9', isLight) }}
+                      >
                         {t.intelligence.iAvgPrefix} {stats.contributionsStats.avgI}
                       </span>
-                      <span className="text-[#647C85]">{t.intelligence.sideBySideAvg}</span>
-                      <span className="font-semibold text-[#00E5A0]">
+                      <span className="text-imme-muted">{t.intelligence.sideBySideAvg}</span>
+                      <span className="font-semibold text-imme-accent">
                         {t.intelligence.mAvgPrefix} {stats.contributionsStats.avgM}
                       </span>
                     </div>
@@ -539,14 +547,14 @@ export const ActivityIntelligenceScreen: React.FC<ActivityIntelligenceScreenProp
 
                   {/* 0–9 Pattern Across Dates & Times */}
                   <div>
-                    <p className="text-[12px] font-medium text-[#94A8AE] mb-2">
+                    <p className="text-[12px] font-medium text-imme-text2 mb-2">
                       {t.intelligence.datesTimesPattern}
                     </p>
                     <LineChart
                       series={stats.contributionsStats.series}
                       lines={[
-                        { key: 'i', label: t.review.iLabel, color: '#80B9E9' },
-                        { key: 'm', label: t.review.mLabel, color: '#00E5A0' },
+                        { key: 'i', label: t.review.iLabel, color: getReadableAccent('#80B9E9', isLight) },
+                        { key: 'm', label: t.review.mLabel, color: 'rgb(var(--imme-accent))' },
                       ]}
                       emptyMessage={t.intelligence.s9Empty}
                     />
@@ -554,10 +562,15 @@ export const ActivityIntelligenceScreen: React.FC<ActivityIntelligenceScreenProp
 
                   {/* Chronological Side-by-Side Comparison by Date & Time */}
                   <div className="space-y-2 pt-1">
-                    <div className="flex items-center justify-between text-[11px] text-[#647C85] px-1">
-                      <span className="font-semibold text-[#80B9E9]">← i</span>
+                    <div className="flex items-center justify-between text-[11px] text-imme-muted px-1">
+                      <span
+                        className="font-semibold"
+                        style={{ color: getReadableAccent('#80B9E9', isLight) }}
+                      >
+                        ← i
+                      </span>
                       <span>{t.intelligence.colCenterHeader}</span>
-                      <span className="font-semibold text-[#00E5A0]">m →</span>
+                      <span className="font-semibold text-imme-accent">m →</span>
                     </div>
 
                     <div className="space-y-2">
@@ -566,10 +579,10 @@ export const ActivityIntelligenceScreen: React.FC<ActivityIntelligenceScreenProp
                         return (
                           <div
                             key={`${item.rawDate}-${item.startTime}-${idx}`}
-                            className="p-2.5 rounded-[12px] bg-[#091B20] border border-[#254047] space-y-1.5"
+                            className="p-2.5 rounded-[12px] bg-imme-secondary border border-imme-border space-y-1.5"
                           >
                             <div className="flex items-center justify-between gap-2 text-[11px]">
-                              <span className="font-medium text-[#F5F8FA] truncate">
+                              <span className="font-medium text-imme-text truncate">
                                 {item.fullName}
                               </span>
                               <div className="flex items-center gap-1.5 shrink-0">
@@ -584,7 +597,7 @@ export const ActivityIntelligenceScreen: React.FC<ActivityIntelligenceScreenProp
                                 {item.cms3 && (
                                   <span
                                     className="text-[10px] font-medium"
-                                    style={{ color: TIME_CATEGORY_COLORS[item.cms3] }}
+                                    style={{ color: getReadableAccent(TIME_CATEGORY_COLORS[item.cms3], isLight) }}
                                   >
                                     {t.cms3.items[item.cms3].label}
                                   </span>
@@ -592,13 +605,16 @@ export const ActivityIntelligenceScreen: React.FC<ActivityIntelligenceScreenProp
                               </div>
                             </div>
 
-                            <p className="text-[10px] text-[#647C85] tabular-nums">
+                            <p className="text-[10px] text-imme-muted tabular-nums">
                               {formatReadableDate(item.rawDate, language)} ·{' '}
                               {formatTime12h(item.startTime)} – {formatTime12h(item.endTime)}
                             </p>
 
                             <div className="flex items-center gap-2">
-                              <span className="w-4 text-[12px] font-bold text-[#80B9E9] text-right tabular-nums shrink-0">
+                              <span
+                                className="w-4 text-[12px] font-bold text-right tabular-nums shrink-0"
+                                style={{ color: getReadableAccent('#80B9E9', isLight) }}
+                              >
                                 {item.i}
                               </span>
                               <div className="flex-1 min-w-0">
@@ -608,7 +624,7 @@ export const ActivityIntelligenceScreen: React.FC<ActivityIntelligenceScreenProp
                                   heightClass="h-2"
                                 />
                               </div>
-                              <span className="w-4 text-[12px] font-bold text-[#00E5A0] text-left tabular-nums shrink-0">
+                              <span className="w-4 text-[12px] font-bold text-imme-accent text-left tabular-nums shrink-0">
                                 {item.m}
                               </span>
                             </div>

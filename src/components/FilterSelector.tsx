@@ -23,7 +23,7 @@ export function FilterSelector<T extends string>({
       className={
         scrollable
           ? 'flex items-center gap-2 overflow-x-auto imme-scroll pb-1'
-          : 'flex items-center gap-1 bg-[#091B20] p-1 rounded-[14px] border border-[#254047]'
+          : 'flex items-center gap-1 bg-imme-secondary p-1 rounded-[14px] border border-imme-border'
       }
     >
       {options.map((opt) => {
@@ -36,8 +36,8 @@ export function FilterSelector<T extends string>({
               onClick={() => onChange(opt.value)}
               className={`shrink-0 min-h-[38px] px-3.5 rounded-[12px] text-[13px] font-medium border transition ${
                 active
-                  ? 'bg-[#00E5A0]/15 border-[#00E5A0] text-[#00E5A0]'
-                  : 'bg-[#10252B] border-[#254047] text-[#94A8AE] hover:text-[#F5F8FA]'
+                  ? 'bg-imme-accent/15 border-imme-accent text-imme-accent'
+                  : 'bg-imme-card border-imme-border text-imme-text2 hover:text-imme-text'
               }`}
             >
               {opt.label}
@@ -51,8 +51,8 @@ export function FilterSelector<T extends string>({
             onClick={() => onChange(opt.value)}
             className={`flex-auto min-h-[38px] px-2 rounded-[10px] text-[12px] font-medium whitespace-nowrap transition ${
               active
-                ? 'bg-[#19363D] text-[#00E5A0] border border-[#00E5A0]/40 shadow-[0_0_12px_rgba(0,229,160,0.15)]'
-                : 'text-[#94A8AE] hover:text-[#F5F8FA]'
+                ? 'bg-imme-elevated text-imme-accent border border-imme-accent/40 shadow-[0_0_12px_rgb(var(--imme-accent)/0.15)]'
+                : 'text-imme-text2 hover:text-imme-text'
             }`}
           >
             {opt.label}

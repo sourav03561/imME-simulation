@@ -24,21 +24,21 @@ export const InputField: React.FC<InputFieldProps> = ({
       {label && (
         <label
           htmlFor={inputId}
-          className="block text-[13px] font-medium text-[#94A8AE] mb-1.5"
+          className="block text-[13px] font-medium text-imme-text2 mb-1.5"
         >
           {label}
         </label>
       )}
       <div className="relative">
         {leftSlot && (
-          <div className="absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none text-[#647C85]">
+          <div className="absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none text-imme-muted">
             {leftSlot}
           </div>
         )}
         <input
           id={inputId}
-          className={`w-full h-[54px] px-4 rounded-[12px] bg-[#091B20] border text-[15px] text-[#F5F8FA] placeholder:text-[#647C85] focus:outline-none focus:border-[#00E5A0] focus:ring-1 focus:ring-[#00E5A0]/40 transition ${
-            error ? 'border-[#E78F89]' : 'border-[#254047]'
+          className={`w-full h-[54px] px-4 rounded-[12px] bg-imme-secondary border text-[15px] text-imme-text placeholder:text-imme-muted focus:outline-none focus:border-imme-accent focus:ring-1 focus:ring-imme-accent/40 transition ${
+            error ? 'border-imme-danger' : 'border-imme-border'
           } ${leftSlot ? 'pl-11' : ''} ${rightSlot ? 'pr-12' : ''} ${className}`}
           {...props}
         />
@@ -46,8 +46,8 @@ export const InputField: React.FC<InputFieldProps> = ({
           <div className="absolute right-2 top-1/2 -translate-y-1/2">{rightSlot}</div>
         )}
       </div>
-      {error && <p className="mt-1.5 text-[12px] text-[#E78F89]">{error}</p>}
-      {!error && hint && <p className="mt-1.5 text-[12px] text-[#647C85]">{hint}</p>}
+      {error && <p className="mt-1.5 text-[12px] text-imme-danger">{error}</p>}
+      {!error && hint && <p className="mt-1.5 text-[12px] text-imme-muted">{hint}</p>}
     </div>
   );
 };

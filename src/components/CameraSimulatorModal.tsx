@@ -57,11 +57,11 @@ export const CameraSimulatorModal: React.FC<CameraSimulatorModalProps> = ({
   return (
     <BottomSheet isOpen={isOpen} onClose={onClose} title={title ?? t.camera.defaultTitle}>
       <div className="space-y-4">
-        <p className="text-[12px] text-[#94A8AE]">
+        <p className="text-[12px] text-imme-text2">
           {t.camera.subtitle}
         </p>
 
-        <div className="relative h-56 rounded-[16px] overflow-hidden border border-[#254047] bg-[#050D12] flex items-center justify-center">
+        <div className="relative h-56 rounded-[16px] overflow-hidden border border-imme-border bg-imme-bg flex items-center justify-center">
           <img
             src={generateSvgDataUrl(
               SIMULATED_AVATAR_PRESETS[selectedIdx].bg1,
@@ -71,8 +71,8 @@ export const CameraSimulatorModal: React.FC<CameraSimulatorModalProps> = ({
             alt={t.camera.previewBadge}
             className="w-full h-full object-cover"
           />
-          <div className="absolute inset-4 border border-dashed border-[#00E5A0]/50 rounded-[12px] pointer-events-none" />
-          <div className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-[#050D12]/80 text-[11px] text-[#00E5A0] flex items-center gap-1">
+          <div className="absolute inset-4 border border-dashed border-imme-accent/50 rounded-[12px] pointer-events-none" />
+          <div className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-imme-bg/80 text-[11px] text-imme-accent flex items-center gap-1">
             <Sparkles className="w-3 h-3" />
             {t.camera.previewBadge}
           </div>
@@ -87,8 +87,8 @@ export const CameraSimulatorModal: React.FC<CameraSimulatorModalProps> = ({
               onClick={() => setSelectedIdx(idx)}
               className={`p-2 rounded-[12px] border text-[12px] font-medium flex items-center justify-center gap-1 transition ${
                 selectedIdx === idx
-                  ? 'bg-[#19363D] border-[#00E5A0] text-[#00E5A0]'
-                  : 'bg-[#10252B] border-[#254047] text-[#94A8AE]'
+                  ? 'bg-imme-elevated border-imme-accent text-imme-accent'
+                  : 'bg-imme-card border-imme-border text-imme-text2'
               }`}
             >
               {selectedIdx === idx && <Check className="w-3.5 h-3.5" />}
@@ -100,7 +100,7 @@ export const CameraSimulatorModal: React.FC<CameraSimulatorModalProps> = ({
         <button
           type="button"
           onClick={handleSnap}
-          className="w-full min-h-[50px] rounded-[12px] bg-[#00E5A0] text-[#050D12] font-semibold text-[15px] flex items-center justify-center gap-2 active:scale-[0.98] transition"
+          className="w-full min-h-[50px] rounded-[12px] bg-imme-accent text-imme-on-accent font-semibold text-[15px] flex items-center justify-center gap-2 active:scale-[0.98] transition"
         >
           <Camera className="w-5 h-5" />
           {t.camera.captureBtn}

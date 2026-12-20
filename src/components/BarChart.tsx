@@ -22,12 +22,12 @@ export const BarChart: React.FC<BarChartProps> = ({ data, maxValue }) => {
         return (
           <div key={item.label}>
             <div className="flex items-center justify-between text-[13px] mb-1">
-              <span className="text-[#F5F8FA] font-medium">{item.label}</span>
-              <span className="text-[#94A8AE] font-semibold tabular-nums">
+              <span className="text-imme-text font-medium">{item.label}</span>
+              <span className="text-imme-text2 font-semibold tabular-nums">
                 {item.displayValue ?? item.value}
               </span>
             </div>
-            <div className="w-full h-2.5 rounded-full bg-[#091B20] border border-[#254047]/70 overflow-hidden">
+            <div className="w-full h-2.5 rounded-full bg-imme-secondary border border-imme-border/70 overflow-hidden">
               <div
                 className="h-full rounded-full transition-all duration-300"
                 style={{ width: `${pct}%`, backgroundColor: item.color }}

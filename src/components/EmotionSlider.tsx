@@ -1,5 +1,6 @@
 import React from 'react';
 import { useI18n } from '../i18n/I18nContext';
+import { getReadableAccent, useTheme } from '../data/themes';
 
 interface EmotionSliderProps {
   label: string;
@@ -21,18 +22,20 @@ export const EmotionSlider: React.FC<EmotionSliderProps> = ({
   unansweredHint,
 }) => {
   const { t } = useI18n();
+  const { isLight } = useTheme();
+  const readableColor = getReadableAccent(color, isLight);
   const isUnanswered = value === null;
   const displayVal = value ?? 0;
 
   return (
     <div className="w-full">
       <div className="flex items-center justify-between gap-2 mb-2">
-        <span className="text-[12px] text-[#94A8AE] leading-snug">
+        <span className="text-[12px] text-imme-text2 leading-snug">
           {subtitle ?? t.faceBank.intensityLabel}
         </span>
         <span
           className="text-[26px] font-bold leading-none tabular-nums shrink-0"
-          style={{ color: isUnanswered ? '#647C85' : color }}
+          style={{ color: isUnanswered ? 'rgb(var(--imme-muted))' : readableColor }}
         >
           {isUnanswered ? '—' : value}
         </span>
@@ -52,11 +55,11 @@ export const EmotionSlider: React.FC<EmotionSliderProps> = ({
           {
             '--slider-accent': color,
             background: isUnanswered
-              ? '#091B20'
-              : `linear-gradient(90deg, ${color} ${(displayVal / 9) * 100}%, #091B20 ${
+              ? 'rgb(var(--imme-secondary))'
+              : `linear-gradient(90deg, ${color} ${(displayVal / 9) * 100}%, rgb(var(--imme-secondary)) ${
                   (displayVal / 9) * 100
                 }%)`,
-            border: '1px solid #254047',
+            border: '1px solid rgb(var(--imme-border))',
           } as React.CSSProperties
         }
       />
@@ -73,7 +76,7 @@ export const EmotionSlider: React.FC<EmotionSliderProps> = ({
               className={`h-8 rounded-[8px] text-[12px] font-semibold transition flex items-center justify-center ${
                 active
                   ? 'text-[#050D12] shadow-sm'
-                  : 'text-[#94A8AE] hover:bg-[#091B20]'
+                  : 'text-imme-text2 hover:bg-imme-secondary'
               }`}
               style={active ? { backgroundColor: color } : undefined}
             >
@@ -84,7 +87,7 @@ export const EmotionSlider: React.FC<EmotionSliderProps> = ({
       </div>
 
       {isUnanswered && (
-        <p className="text-[11px] text-[#647C85] mt-1.5">
+        <p className="text-[11px] text-imme-muted mt-1.5">
           {unansweredHint ?? t.faceBank.unansweredHint}
         </p>
       )}

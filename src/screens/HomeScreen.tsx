@@ -112,11 +112,11 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
         <div className="flex items-center justify-between gap-3">
           <div>
             <ImmeLogo size="sm" />
-            <h1 className="text-[24px] font-bold text-[#F5F8FA] mt-2 leading-tight">
+            <h1 className="text-[24px] font-bold text-imme-text mt-2 leading-tight">
               {t.home.hello}
               {profile.firstName ? `, ${profile.firstName}` : ''}
             </h1>
-            <p className="text-[12px] text-[#94A8AE] mt-0.5">{todayFormatted}</p>
+            <p className="text-[12px] text-imme-text2 mt-0.5">{todayFormatted}</p>
           </div>
           <ProfileAvatar
             photoDataUrl={profile.photoDataUrl}
@@ -128,27 +128,27 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
         </div>
 
         {/* Primary Action Card */}
-        <div className="relative overflow-hidden rounded-[20px] p-5 bg-gradient-to-br from-[#10252B] via-[#091B20] to-[#10252B] border border-[#00E5A0]/40 shadow-[0_0_28px_rgba(0,229,160,0.12)]">
+        <div className="relative overflow-hidden rounded-[20px] p-5 bg-gradient-to-br from-imme-card via-imme-secondary to-imme-card border border-imme-accent/40 shadow-[0_0_28px_rgb(var(--imme-accent)/0.12)]">
           <div className="flex items-center justify-between gap-2 mb-1">
-            <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#00E5A0]">
+            <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-imme-accent">
               {t.brand.taglineRecognize} → {t.brand.taglineAddress} → {t.brand.taglineMaintain}
             </span>
             {profile.isDemo && (
-              <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-[#00E5A0]/15 text-[#00E5A0]">
+              <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-imme-accent/15 text-imme-accent">
                 {t.home.demoBadge}
               </span>
             )}
           </div>
-          <h2 className="text-[22px] font-bold text-[#F5F8FA] leading-snug">
+          <h2 className="text-[22px] font-bold text-imme-text leading-snug">
             {t.home.whatDidIDo}
           </h2>
-          <p className="text-[13px] text-[#94A8AE] mt-1">
+          <p className="text-[13px] text-imme-text2 mt-1">
             {t.home.promptDesc}
           </p>
           <button
             type="button"
             onClick={onLogActivity}
-            className="mt-4 w-full min-h-[52px] rounded-[12px] bg-[#00E5A0] text-[#050D12] font-semibold text-[15px] flex items-center justify-center gap-2 shadow-[0_0_20px_rgba(0,229,160,0.3)] active:scale-[0.98] transition"
+            className="mt-4 w-full min-h-[52px] rounded-[12px] bg-imme-accent text-imme-on-accent font-semibold text-[15px] flex items-center justify-center gap-2 shadow-[0_0_20px_rgb(var(--imme-accent)/0.3)] active:scale-[0.98] transition"
           >
             <Plus className="w-5 h-5 stroke-[2.5]" />
             {t.home.logActivity}
@@ -160,15 +160,15 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
           <button
             type="button"
             onClick={() => onResumeDraft(drafts[0].id)}
-            className="w-full p-3.5 rounded-[14px] bg-[#19363D]/70 border border-[#F0C85D]/40 flex items-center justify-between gap-3 text-left"
+            className="w-full p-3.5 rounded-[14px] bg-imme-elevated/70 border border-[#F0C85D]/40 flex items-center justify-between gap-3 text-left"
           >
             <div className="flex items-center gap-2.5 min-w-0">
               <FileEdit className="w-4 h-4 text-[#F0C85D] shrink-0" />
               <div className="min-w-0">
-                <p className="text-[13px] font-semibold text-[#F5F8FA] truncate">
+                <p className="text-[13px] font-semibold text-imme-text truncate">
                   {formatTemplate(t.home.resumeDraft, { count: drafts.length })}
                 </p>
-                <p className="text-[11px] text-[#94A8AE] truncate">
+                <p className="text-[11px] text-imme-text2 truncate">
                   {drafts[0].description || t.home.untitledDraft}
                 </p>
               </div>
@@ -193,26 +193,26 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
 
         {/* Activity Overview Metrics */}
         <div className="grid grid-cols-2 gap-3">
-          <div className="bg-[#10252B] border border-[#254047] rounded-[16px] p-3.5">
-            <span className="text-[11px] text-[#94A8AE]">{t.home.totalRecordedTime}</span>
-            <p className="text-[22px] font-bold text-[#F5F8FA] mt-1 tabular-nums">
+          <div className="bg-imme-card border border-imme-border rounded-[16px] p-3.5">
+            <span className="text-[11px] text-imme-text2">{t.home.totalRecordedTime}</span>
+            <p className="text-[22px] font-bold text-imme-text mt-1 tabular-nums">
               {formatDuration(summary.totalMinutes, language)}
             </p>
           </div>
-          <div className="bg-[#10252B] border border-[#254047] rounded-[16px] p-3.5">
-            <span className="text-[11px] text-[#94A8AE]">{t.home.recordedActivities}</span>
-            <p className="text-[22px] font-bold text-[#00E5A0] mt-1 tabular-nums">
+          <div className="bg-imme-card border border-imme-border rounded-[16px] p-3.5">
+            <span className="text-[11px] text-imme-text2">{t.home.recordedActivities}</span>
+            <p className="text-[22px] font-bold text-imme-accent mt-1 tabular-nums">
               {summary.activityCount}
             </p>
           </div>
-          <div className="bg-[#10252B] border border-[#254047] rounded-[16px] p-3.5">
-            <span className="text-[11px] text-[#94A8AE]">{t.home.wakingActivityTime}</span>
-            <p className="text-[20px] font-bold text-[#F5F8FA] mt-1 tabular-nums">
+          <div className="bg-imme-card border border-imme-border rounded-[16px] p-3.5">
+            <span className="text-[11px] text-imme-text2">{t.home.wakingActivityTime}</span>
+            <p className="text-[20px] font-bold text-imme-text mt-1 tabular-nums">
               {formatDuration(summary.wakingMinutes, language)}
             </p>
           </div>
-          <div className="bg-[#10252B] border border-[#254047] rounded-[16px] p-3.5">
-            <span className="text-[11px] text-[#94A8AE]">{t.home.recordedSleepTime}</span>
+          <div className="bg-imme-card border border-imme-border rounded-[16px] p-3.5">
+            <span className="text-[11px] text-imme-text2">{t.home.recordedSleepTime}</span>
             <p className="text-[20px] font-bold text-[#9B85CC] mt-1 tabular-nums">
               {formatDuration(summary.sleepMinutes, language)}
             </p>
@@ -220,30 +220,30 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
         </div>
 
         {/* Time Distribution Card */}
-        <div className="bg-[#10252B] border border-[#254047] rounded-[16px] p-4">
+        <div className="bg-imme-card border border-imme-border rounded-[16px] p-4">
           <div className="flex items-center justify-between mb-3">
-            <h3 className="text-[16px] font-semibold text-[#F5F8FA]">
+            <h3 className="text-[16px] font-semibold text-imme-text">
               {t.home.timeDistribution}
             </h3>
-            <span className="text-[11px] text-[#94A8AE]">{periodLabel}</span>
+            <span className="text-[11px] text-imme-text2">{periodLabel}</span>
           </div>
           <DonutChart segments={donutSegments} centerLabel={periodLabel} />
         </div>
 
         {/* C.O.I.N. Distribution Card (Sleep Excluded) */}
-        <div className="bg-[#10252B] border border-[#254047] rounded-[16px] p-4">
+        <div className="bg-imme-card border border-imme-border rounded-[16px] p-4">
           <div className="flex items-center justify-between mb-1">
-            <h3 className="text-[16px] font-semibold text-[#F5F8FA]">
+            <h3 className="text-[16px] font-semibold text-imme-text">
               {t.home.coinDistribution}
             </h3>
-            <span className="text-[11px] text-[#00E5A0]">{t.home.wakingOnly}</span>
+            <span className="text-[11px] text-imme-accent">{t.home.wakingOnly}</span>
           </div>
-          <p className="text-[12px] text-[#94A8AE] mb-3.5">
+          <p className="text-[12px] text-imme-text2 mb-3.5">
             {t.home.coinSub}
           </p>
 
           {activeCoinZones.length === 0 ? (
-            <p className="text-[13px] text-[#647C85] py-3 text-center">
+            <p className="text-[13px] text-imme-muted py-3 text-center">
               {t.home.noWaking}
             </p>
           ) : (
@@ -255,14 +255,14 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
                 return (
                   <div key={item.zoneId}>
                     <div className="flex items-center justify-between text-[12px] mb-1">
-                      <span className="text-[#F5F8FA] font-medium truncate pr-2">
+                      <span className="text-imme-text font-medium truncate pr-2">
                         {t.coin.wheelPrefix} {meta.id} · {zName}
                       </span>
-                      <span className="text-[#94A8AE] shrink-0 tabular-nums">
+                      <span className="text-imme-text2 shrink-0 tabular-nums">
                         {item.count}× · {formatDuration(item.minutes, language)}
                       </span>
                     </div>
-                    <div className="w-full h-2 rounded-full bg-[#091B20] overflow-hidden">
+                    <div className="w-full h-2 rounded-full bg-imme-secondary overflow-hidden">
                       <div
                         className="h-full rounded-full transition-all"
                         style={{ width: `${pct}%`, backgroundColor: meta.color }}
@@ -277,55 +277,55 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
 
         {/* Quick Access */}
         <div>
-          <h3 className="text-[16px] font-semibold text-[#F5F8FA] mb-2.5">
+          <h3 className="text-[16px] font-semibold text-imme-text mb-2.5">
             {t.home.quickAccess}
           </h3>
           <div className="grid grid-cols-2 gap-2.5">
             <button
               type="button"
               onClick={() => onNavigate('elements-overview')}
-              className="p-3.5 rounded-[14px] bg-[#10252B] border border-[#254047] hover:border-[#00E5A0]/50 flex items-center gap-2.5 text-left transition"
+              className="p-3.5 rounded-[14px] bg-imme-card border border-imme-border hover:border-imme-accent/50 flex items-center gap-2.5 text-left transition"
             >
-              <Layers className="w-5 h-5 text-[#00E5A0] shrink-0" />
+              <Layers className="w-5 h-5 text-imme-accent shrink-0" />
               <div>
-                <p className="text-[13px] font-semibold text-[#F5F8FA]">{t.home.myElements}</p>
-                <p className="text-[11px] text-[#94A8AE]">{t.home.myElementsSub}</p>
+                <p className="text-[13px] font-semibold text-imme-text">{t.home.myElements}</p>
+                <p className="text-[11px] text-imme-text2">{t.home.myElementsSub}</p>
               </div>
             </button>
 
             <button
               type="button"
               onClick={() => onNavigate('facebank')}
-              className="p-3.5 rounded-[14px] bg-[#10252B] border border-[#254047] hover:border-[#F0C85D]/50 flex items-center gap-2.5 text-left transition"
+              className="p-3.5 rounded-[14px] bg-imme-card border border-imme-border hover:border-[#F0C85D]/50 flex items-center gap-2.5 text-left transition"
             >
               <Smile className="w-5 h-5 text-[#F0C85D] shrink-0" />
               <div>
-                <p className="text-[13px] font-semibold text-[#F5F8FA]">{t.home.myFaceBank}</p>
-                <p className="text-[11px] text-[#94A8AE]">{t.home.myFaceBankSub}</p>
+                <p className="text-[13px] font-semibold text-imme-text">{t.home.myFaceBank}</p>
+                <p className="text-[11px] text-imme-text2">{t.home.myFaceBankSub}</p>
               </div>
             </button>
 
             <button
               type="button"
               onClick={() => onNavigate('intelligence')}
-              className="p-3.5 rounded-[14px] bg-[#10252B] border border-[#254047] hover:border-[#00BFA5]/50 flex items-center gap-2.5 text-left transition"
+              className="p-3.5 rounded-[14px] bg-imme-card border border-imme-border hover:border-imme-accent2/50 flex items-center gap-2.5 text-left transition"
             >
-              <Activity className="w-5 h-5 text-[#00BFA5] shrink-0" />
+              <Activity className="w-5 h-5 text-imme-accent2 shrink-0" />
               <div>
-                <p className="text-[13px] font-semibold text-[#F5F8FA]">{t.nav.intelligence}</p>
-                <p className="text-[11px] text-[#94A8AE]">{t.home.intelligenceSub}</p>
+                <p className="text-[13px] font-semibold text-imme-text">{t.nav.intelligence}</p>
+                <p className="text-[11px] text-imme-text2">{t.home.intelligenceSub}</p>
               </div>
             </button>
 
             <button
               type="button"
               onClick={() => onNavigate('history')}
-              className="p-3.5 rounded-[14px] bg-[#10252B] border border-[#254047] hover:border-[#80B9E9]/50 flex items-center gap-2.5 text-left transition"
+              className="p-3.5 rounded-[14px] bg-imme-card border border-imme-border hover:border-[#80B9E9]/50 flex items-center gap-2.5 text-left transition"
             >
               <Clock className="w-5 h-5 text-[#80B9E9] shrink-0" />
               <div>
-                <p className="text-[13px] font-semibold text-[#F5F8FA]">{t.home.activityHistory}</p>
-                <p className="text-[11px] text-[#94A8AE]">
+                <p className="text-[13px] font-semibold text-imme-text">{t.home.activityHistory}</p>
+                <p className="text-[11px] text-imme-text2">
                   {activities.filter((a) => a.status === 'saved').length} {t.common.records}
                 </p>
               </div>
@@ -336,13 +336,13 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
         {/* Recent Activities */}
         <div>
           <div className="flex items-center justify-between mb-2.5">
-            <h3 className="text-[16px] font-semibold text-[#F5F8FA]">
+            <h3 className="text-[16px] font-semibold text-imme-text">
               {t.home.recentActivities}
             </h3>
             <button
               type="button"
               onClick={() => onNavigate('history')}
-              className="text-[12px] font-medium text-[#00E5A0]"
+              className="text-[12px] font-medium text-imme-accent"
             >
               {t.home.viewAll}
             </button>

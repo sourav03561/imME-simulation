@@ -36,7 +36,7 @@ export const ActivityTimeScreen: React.FC<ActivityTimeScreenProps> = ({
         {draft.isSleep && (
           <div className="p-3.5 rounded-[14px] bg-[#9B85CC]/15 border border-[#9B85CC]/45 flex items-start gap-2.5">
             <Moon className="w-4 h-4 text-[#9B85CC] shrink-0 mt-0.5" />
-            <p className="text-[12px] text-[#F5F8FA] leading-relaxed">
+            <p className="text-[12px] text-imme-text leading-relaxed">
               <strong>{t.timeScreen.sleepNoticeTitle}</strong> {t.timeScreen.sleepNoticeBody}
             </p>
           </div>
@@ -55,7 +55,7 @@ export const ActivityTimeScreen: React.FC<ActivityTimeScreenProps> = ({
           type="button"
           disabled={!isValid}
           onClick={onContinue}
-          className="w-full min-h-[52px] rounded-[12px] bg-[#00E5A0] text-[#050D12] font-semibold text-[15px] flex items-center justify-center gap-2 shadow-[0_0_20px_rgba(0,229,160,0.28)] active:scale-[0.98] transition disabled:opacity-40"
+          className="w-full min-h-[52px] rounded-[12px] bg-imme-accent text-imme-on-accent font-semibold text-[15px] flex items-center justify-center gap-2 shadow-[0_0_20px_rgb(var(--imme-accent)/0.28)] active:scale-[0.98] transition disabled:opacity-40"
         >
           {draft.isSleep ? t.cms3.reviewSleep : t.common.continue}
           <ArrowRight className="w-4 h-4" />

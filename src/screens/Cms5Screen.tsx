@@ -36,9 +36,9 @@ export const Cms5Screen: React.FC<Cms5ScreenProps> = ({
       }
     >
       <div className="pt-5 space-y-4 pb-6">
-        <div className="p-3.5 rounded-[12px] bg-[#091B20] border border-[#254047] flex items-start gap-2.5">
-          <Info className="w-4 h-4 text-[#00E5A0] shrink-0 mt-0.5" />
-          <p className="text-[12px] text-[#94A8AE] leading-relaxed">
+        <div className="p-3.5 rounded-[12px] bg-imme-secondary border border-imme-border flex items-start gap-2.5">
+          <Info className="w-4 h-4 text-imme-accent shrink-0 mt-0.5" />
+          <p className="text-[12px] text-imme-text2 leading-relaxed">
             {t.cms5.infoNote}
           </p>
         </div>
@@ -61,7 +61,7 @@ export const Cms5Screen: React.FC<Cms5ScreenProps> = ({
         <button
           type="button"
           onClick={onContinue}
-          className="w-full min-h-[52px] rounded-[12px] bg-[#00E5A0] text-[#050D12] font-semibold text-[15px] flex items-center justify-center gap-2 shadow-[0_0_20px_rgba(0,229,160,0.28)] active:scale-[0.98] transition"
+          className="w-full min-h-[52px] rounded-[12px] bg-imme-accent text-imme-on-accent font-semibold text-[15px] flex items-center justify-center gap-2 shadow-[0_0_20px_rgb(var(--imme-accent)/0.28)] active:scale-[0.98] transition"
         >
           {continueLabel ?? t.cms5.continueToSpectrum}
           <ArrowRight className="w-4 h-4" />

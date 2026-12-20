@@ -34,9 +34,9 @@ export const ProfileAvatar: React.FC<ProfileAvatarProps> = ({
       className="w-full h-full object-cover"
     />
   ) : initials ? (
-    <span className="font-semibold text-[#00E5A0]">{initials}</span>
+    <span className="font-semibold text-imme-accent">{initials}</span>
   ) : (
-    <User className="w-5 h-5 text-[#94A8AE]" />
+    <User className="w-5 h-5 text-imme-text2" />
   );
 
   if (onClick) {
@@ -45,7 +45,7 @@ export const ProfileAvatar: React.FC<ProfileAvatarProps> = ({
         type="button"
         onClick={onClick}
         aria-label={t.nav.profile}
-        className={`${dims} rounded-full bg-[#10252B] border border-[#00E5A0]/50 overflow-hidden flex items-center justify-center shadow-[0_0_12px_rgba(0,229,160,0.18)] active:scale-95 transition shrink-0`}
+        className={`${dims} rounded-full bg-imme-card border border-imme-accent/50 overflow-hidden flex items-center justify-center shadow-[0_0_12px_rgb(var(--imme-accent)/0.18)] active:scale-95 transition shrink-0`}
       >
         {content}
       </button>
@@ -54,7 +54,7 @@ export const ProfileAvatar: React.FC<ProfileAvatarProps> = ({
 
   return (
     <div
-      className={`${dims} rounded-full bg-[#10252B] border border-[#00E5A0]/50 overflow-hidden flex items-center justify-center shrink-0`}
+      className={`${dims} rounded-full bg-imme-card border border-imme-accent/50 overflow-hidden flex items-center justify-center shrink-0`}
     >
       {content}
     </div>

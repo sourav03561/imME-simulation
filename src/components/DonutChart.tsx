@@ -35,7 +35,7 @@ export const DonutChart: React.FC<DonutChartProps> = ({
             cy="74"
             r={radius}
             fill="none"
-            stroke="#091B20"
+            stroke="rgb(var(--imme-secondary))"
             strokeWidth="18"
           />
           {total > 0 &&
@@ -62,10 +62,10 @@ export const DonutChart: React.FC<DonutChartProps> = ({
             })}
         </svg>
         <div className="absolute inset-0 flex flex-col items-center justify-center text-center px-2">
-          <span className="text-[10px] uppercase tracking-wider text-[#94A8AE]">
+          <span className="text-[10px] uppercase tracking-wider text-imme-text2">
             {centerLabel}
           </span>
-          <span className="text-[16px] font-bold text-[#F5F8FA] mt-0.5 whitespace-nowrap">
+          <span className="text-[16px] font-bold text-imme-text mt-0.5 whitespace-nowrap">
             {centerValue ?? formatDuration(total, language)}
           </span>
         </div>
@@ -82,13 +82,13 @@ export const DonutChart: React.FC<DonutChartProps> = ({
                   className="w-2.5 h-2.5 rounded-full shrink-0"
                   style={{ backgroundColor: seg.color }}
                 />
-                <span className="text-[#F5F8FA] font-medium truncate">{seg.label}</span>
+                <span className="text-imme-text font-medium truncate">{seg.label}</span>
               </div>
               <div className="text-right tabular-nums whitespace-nowrap shrink-0">
-                <span className="text-[#F5F8FA] font-semibold">
+                <span className="text-imme-text font-semibold">
                   {formatDuration(seg.value, language)}
                 </span>
-                <span className="text-[#94A8AE] ml-1 text-[11px]">({pct}%)</span>
+                <span className="text-imme-text2 ml-1 text-[11px]">({pct}%)</span>
               </div>
             </div>
           );

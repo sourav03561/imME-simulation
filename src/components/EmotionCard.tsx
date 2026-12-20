@@ -5,6 +5,7 @@ import { EMOTION_META } from '../data/constants';
 import { FaceDisplay } from './FaceDisplay';
 import { EmotionSlider } from './EmotionSlider';
 import { useI18n } from '../i18n/I18nContext';
+import { getReadableAccent, useTheme } from '../data/themes';
 
 interface EmotionCardProps {
   entry: FaceBankEntry;
@@ -24,13 +25,15 @@ export const EmotionCard: React.FC<EmotionCardProps> = ({
   showConfirmControls = true,
 }) => {
   const { t } = useI18n();
+  const { isLight } = useTheme();
   const emoKey = entry.emotion as EmotionKey;
   const meta = EMOTION_META[emoKey];
+  const readableColor = getReadableAccent(meta.color, isLight);
   const emotionLabel = t.faceBank.emotions[emoKey];
 
   return (
     <div
-      className="bg-[#10252B] rounded-[16px] p-4 border transition"
+      className="bg-imme-card rounded-[16px] p-4 border transition"
       style={{
         borderColor: entry.confirmed && showConfirmControls ? `${meta.color}88` : `${meta.color}38`,
       }}
@@ -44,15 +47,15 @@ export const EmotionCard: React.FC<EmotionCardProps> = ({
           />
           <div className="min-w-0 flex-1">
             <div className="flex items-center gap-1.5 flex-wrap">
-              <h3 className="text-[17px] font-semibold text-[#F5F8FA] leading-tight">
+              <h3 className="text-[17px] font-semibold text-imme-text leading-tight">
                 {emotionLabel}
               </h3>
               {showConfirmControls && entry.confirmed && (
                 <span
                   className="inline-flex items-center gap-1 text-[10px] font-medium px-2 py-0.5 rounded-full shrink-0"
                   style={{
-                    backgroundColor: `${meta.color}20`,
-                    color: meta.color,
+                    backgroundColor: `${meta.color}26`,
+                    color: readableColor,
                   }}
                 >
                   <CheckCircle2 className="w-3 h-3" />
@@ -60,7 +63,7 @@ export const EmotionCard: React.FC<EmotionCardProps> = ({
                 </span>
               )}
             </div>
-            <p className="text-[12px] text-[#94A8AE] mt-0.5 truncate">
+            <p className="text-[12px] text-imme-text2 mt-0.5 truncate">
               {entry.faceType === 'photo'
                 ? t.faceBank.sourcePhoto
                 : entry.faceType === 'illustrated'
@@ -74,7 +77,7 @@ export const EmotionCard: React.FC<EmotionCardProps> = ({
           <button
             type="button"
             onClick={onChooseFace}
-            className="min-h-[40px] px-3 rounded-[12px] bg-[#091B20] border border-[#254047] text-[12px] font-medium text-[#F5F8FA] hover:border-[#00E5A0] transition shrink-0 whitespace-nowrap"
+            className="min-h-[40px] px-3 rounded-[12px] bg-imme-secondary border border-imme-border text-[12px] font-medium text-imme-text hover:border-imme-accent transition shrink-0 whitespace-nowrap"
           >
             {entry.faceValue ? t.faceBank.changeFace : t.faceBank.chooseFace}
           </button>
@@ -89,7 +92,7 @@ export const EmotionCard: React.FC<EmotionCardProps> = ({
       />
 
       {showConfirmControls && onConfirmFace && (
-        <div className="mt-4 pt-3 border-t border-[#254047]/70 flex justify-end">
+        <div className="mt-4 pt-3 border-t border-imme-border/70 flex justify-end">
           <button
             type="button"
             onClick={onConfirmFace}
@@ -97,14 +100,14 @@ export const EmotionCard: React.FC<EmotionCardProps> = ({
             style={
               entry.confirmed
                 ? {
-                    backgroundColor: `${meta.color}22`,
-                    color: meta.color,
+                    backgroundColor: `${meta.color}26`,
+                    color: readableColor,
                     border: `1px solid ${meta.color}70`,
                   }
                 : {
-                    backgroundColor: '#091B20',
-                    color: '#F5F8FA',
-                    border: '1px solid #254047',
+                    backgroundColor: 'rgb(var(--imme-secondary))',
+                    color: 'rgb(var(--imme-text))',
+                    border: '1px solid rgb(var(--imme-border))',
                   }
             }
           >

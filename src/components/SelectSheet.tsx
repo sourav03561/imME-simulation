@@ -28,7 +28,7 @@ export function SelectSheet<T extends string>({
   value,
   onChange,
   heightClass = 'h-[44px]',
-  bgClass = 'bg-[#10252B]',
+  bgClass = 'bg-imme-card',
 }: SelectSheetProps<T>) {
   const [open, setOpen] = useState(false);
   const selectedOption = options.find((o) => o.value === value) ?? options[0];
@@ -40,7 +40,7 @@ export function SelectSheet<T extends string>({
         type="button"
         aria-label={ariaLabel || title}
         onClick={() => setOpen(true)}
-        className={`w-full min-w-0 ${heightClass} px-3.5 rounded-[12px] ${bgClass} border border-[#254047] hover:border-[#00E5A0]/60 text-[13px] text-[#F5F8FA] flex items-center justify-between gap-2 text-left transition`}
+        className={`w-full min-w-0 ${heightClass} px-3.5 rounded-[12px] ${bgClass} border border-imme-border hover:border-imme-accent/60 text-[13px] text-imme-text flex items-center justify-between gap-2 text-left transition`}
       >
         <span className="flex items-center gap-2 min-w-0">
           {selectedOption?.color && (
@@ -53,7 +53,7 @@ export function SelectSheet<T extends string>({
             {selectedOption?.label ?? 'Select'}
           </span>
         </span>
-        <ChevronDown className="w-4 h-4 text-[#94A8AE] shrink-0" />
+        <ChevronDown className="w-4 h-4 text-imme-text2 shrink-0" />
       </button>
 
       <BottomSheet isOpen={open} onClose={() => setOpen(false)} title={title}>
@@ -73,10 +73,10 @@ export function SelectSheet<T extends string>({
                 }}
                 className={`w-full min-h-[48px] px-4 py-2.5 rounded-[12px] border flex items-center justify-between gap-3 text-left transition ${
                   isLocked
-                    ? 'bg-[#091B20]/70 border-[#254047] text-[#647C85] opacity-65 cursor-not-allowed'
+                    ? 'bg-imme-secondary/70 border-imme-border text-imme-muted opacity-65 cursor-not-allowed'
                     : active
-                    ? 'bg-[#19363D] border-[#00E5A0] text-[#F5F8FA]'
-                    : 'bg-[#10252B] border-[#254047] text-[#94A8AE] hover:text-[#F5F8FA]'
+                    ? 'bg-imme-elevated border-imme-accent text-imme-text'
+                    : 'bg-imme-card border-imme-border text-imme-text2 hover:text-imme-text'
                 }`}
               >
                 <span className="flex items-center gap-2.5 min-w-0">
@@ -91,11 +91,11 @@ export function SelectSheet<T extends string>({
                   </span>
                 </span>
                 {isLocked ? (
-                  <Lock className="w-4 h-4 text-[#647C85] shrink-0" />
+                  <Lock className="w-4 h-4 text-imme-muted shrink-0" />
                 ) : (
                   active && (
-                    <span className="w-5 h-5 rounded-full bg-[#00E5A0] flex items-center justify-center shrink-0">
-                      <Check className="w-3.5 h-3.5 text-[#050D12] stroke-[3]" />
+                    <span className="w-5 h-5 rounded-full bg-imme-accent flex items-center justify-center shrink-0">
+                      <Check className="w-3.5 h-3.5 text-imme-on-accent stroke-[3]" />
                     </span>
                   )
                 )}

@@ -70,9 +70,9 @@ export const FaceBankScreen: React.FC<FaceBankScreenProps> = ({
       }
     >
       <div className="pt-5 space-y-4 pb-6">
-        <div className="p-3.5 rounded-[12px] bg-[#091B20] border border-[#254047] flex items-start gap-2.5">
-          <Info className="w-4 h-4 text-[#00E5A0] shrink-0 mt-0.5" />
-          <p className="text-[12px] text-[#94A8AE] leading-relaxed">
+        <div className="p-3.5 rounded-[12px] bg-imme-secondary border border-imme-border flex items-start gap-2.5">
+          <Info className="w-4 h-4 text-imme-accent shrink-0 mt-0.5" />
+          <p className="text-[12px] text-imme-text2 leading-relaxed">
             {t.faceBank.infoNote}
           </p>
         </div>
@@ -109,14 +109,14 @@ export const FaceBankScreen: React.FC<FaceBankScreenProps> = ({
               }
               onSave(confirmedBank);
             }}
-            className="w-full min-h-[52px] rounded-[12px] bg-[#00E5A0] text-[#050D12] font-semibold text-[15px] shadow-[0_0_18px_rgba(0,229,160,0.25)] active:scale-[0.98] transition"
+            className="w-full min-h-[52px] rounded-[12px] bg-imme-accent text-imme-on-accent font-semibold text-[15px] shadow-[0_0_18px_rgb(var(--imme-accent)/0.25)] active:scale-[0.98] transition"
           >
             {t.faceBank.saveBtn}
           </button>
           <button
             type="button"
             onClick={() => onCompleteLater(draft)}
-            className="w-full min-h-[48px] rounded-[12px] bg-[#10252B] border border-[#254047] text-[#94A8AE] font-medium text-[14px] hover:text-[#F5F8FA] transition"
+            className="w-full min-h-[48px] rounded-[12px] bg-imme-card border border-imme-border text-imme-text2 font-medium text-[14px] hover:text-imme-text transition"
           >
             {t.faceBank.completeLater}
           </button>
@@ -138,7 +138,7 @@ export const FaceBankScreen: React.FC<FaceBankScreenProps> = ({
         {pickerEmotion && activeMeta && (
           <div className="space-y-5">
             <div>
-              <p className="text-[12px] font-semibold uppercase tracking-wider text-[#94A8AE] mb-2.5">
+              <p className="text-[12px] font-semibold uppercase tracking-wider text-imme-text2 mb-2.5">
                 {t.faceBank.emojiExpressions}
               </p>
               <div className="grid grid-cols-5 gap-2">
@@ -153,8 +153,8 @@ export const FaceBankScreen: React.FC<FaceBankScreenProps> = ({
                       onClick={() => updateFace(pickerEmotion, 'emoji', emoji)}
                       className={`h-14 rounded-[14px] text-[28px] flex items-center justify-center border transition ${
                         selected
-                          ? 'bg-[#19363D] border-[#00E5A0]'
-                          : 'bg-[#10252B] border-[#254047]'
+                          ? 'bg-imme-elevated border-imme-accent'
+                          : 'bg-imme-card border-imme-border'
                       }`}
                     >
                       {emoji}
@@ -165,7 +165,7 @@ export const FaceBankScreen: React.FC<FaceBankScreenProps> = ({
             </div>
 
             <div>
-              <p className="text-[12px] font-semibold uppercase tracking-wider text-[#94A8AE] mb-2.5">
+              <p className="text-[12px] font-semibold uppercase tracking-wider text-imme-text2 mb-2.5">
                 {t.faceBank.illustratedFaces}
               </p>
               <div className="grid grid-cols-3 gap-2.5">
@@ -182,8 +182,8 @@ export const FaceBankScreen: React.FC<FaceBankScreenProps> = ({
                       }
                       className={`p-3 rounded-[14px] border flex flex-col items-center gap-1.5 transition ${
                         selected
-                          ? 'bg-[#19363D] border-[#00E5A0]'
-                          : 'bg-[#10252B] border-[#254047]'
+                          ? 'bg-imme-elevated border-imme-accent'
+                          : 'bg-imme-card border-imme-border'
                       }`}
                     >
                       <FaceDisplay
@@ -192,7 +192,7 @@ export const FaceBankScreen: React.FC<FaceBankScreenProps> = ({
                         faceValue={preset.id}
                         size="sm"
                       />
-                      <span className="text-[11px] text-[#94A8AE]">
+                      <span className="text-[11px] text-imme-text2">
                         {(t.faceBank.presets as Record<string, string>)[preset.id] ?? preset.label}
                       </span>
                     </button>
@@ -202,7 +202,7 @@ export const FaceBankScreen: React.FC<FaceBankScreenProps> = ({
             </div>
 
             <div>
-              <p className="text-[12px] font-semibold uppercase tracking-wider text-[#94A8AE] mb-2.5">
+              <p className="text-[12px] font-semibold uppercase tracking-wider text-imme-text2 mb-2.5">
                 {t.faceBank.personalPhoto}
               </p>
               <input
@@ -216,17 +216,17 @@ export const FaceBankScreen: React.FC<FaceBankScreenProps> = ({
                 <button
                   type="button"
                   onClick={() => fileInputRef.current?.click()}
-                  className="min-h-[48px] px-3 rounded-[12px] bg-[#10252B] border border-[#254047] text-[13px] font-medium text-[#F5F8FA] flex items-center justify-center gap-2 hover:border-[#00E5A0]"
+                  className="min-h-[48px] px-3 rounded-[12px] bg-imme-card border border-imme-border text-[13px] font-medium text-imme-text flex items-center justify-center gap-2 hover:border-imme-accent"
                 >
-                  <Upload className="w-4 h-4 text-[#00E5A0]" />
+                  <Upload className="w-4 h-4 text-imme-accent" />
                   {t.faceBank.pickImage}
                 </button>
                 <button
                   type="button"
                   onClick={() => setCameraOpen(true)}
-                  className="min-h-[48px] px-3 rounded-[12px] bg-[#10252B] border border-[#254047] text-[13px] font-medium text-[#F5F8FA] flex items-center justify-center gap-2 hover:border-[#00E5A0]"
+                  className="min-h-[48px] px-3 rounded-[12px] bg-imme-card border border-imme-border text-[13px] font-medium text-imme-text flex items-center justify-center gap-2 hover:border-imme-accent"
                 >
-                  <Camera className="w-4 h-4 text-[#00E5A0]" />
+                  <Camera className="w-4 h-4 text-imme-accent" />
                   {t.faceBank.simulatedCamera}
                 </button>
               </div>

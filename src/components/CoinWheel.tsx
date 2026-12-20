@@ -77,7 +77,7 @@ export const CoinWheel: React.FC<CoinWheelProps> = ({
           cy={cy}
           r={133}
           fill="none"
-          stroke="#254047"
+          stroke="rgb(var(--imme-border))"
           strokeWidth="1"
           strokeDasharray="4 4"
         />
@@ -146,7 +146,13 @@ export const CoinWheel: React.FC<CoinWheelProps> = ({
                 d={path}
                 fill={zone.color}
                 fillOpacity={opacity}
-                stroke={isSelected && !isLocked ? '#F5F8FA' : isLocked ? '#254047' : '#050D12'}
+                stroke={
+                  isSelected && !isLocked
+                    ? 'rgb(var(--imme-text))'
+                    : isLocked
+                    ? 'rgb(var(--imme-border))'
+                    : 'rgb(var(--imme-bg))'
+                }
                 strokeWidth={isSelected && !isLocked ? 2.5 : 1.5}
                 strokeDasharray={isLocked ? '3 3' : undefined}
               />
@@ -155,7 +161,7 @@ export const CoinWheel: React.FC<CoinWheelProps> = ({
                 y={labelPos.y + 4}
                 textAnchor="middle"
                 className="font-bold text-[12px] pointer-events-none"
-                fill={opacity > 0.5 ? '#050D12' : '#94A8AE'}
+                fill={opacity > 0.5 ? '#050D12' : 'rgb(var(--imme-text2))'}
               >
                 {zone.id}
               </text>
@@ -168,15 +174,15 @@ export const CoinWheel: React.FC<CoinWheelProps> = ({
           cx={cx}
           cy={cy}
           r={43}
-          fill="#091B20"
-          stroke="#254047"
+          fill="rgb(var(--imme-secondary))"
+          stroke="rgb(var(--imme-border))"
           strokeWidth="1.5"
         />
         <text
           x={cx}
           y={cy - 3}
           textAnchor="middle"
-          fill="#00E5A0"
+          fill="rgb(var(--imme-accent))"
           className="text-[13px] font-bold tracking-wider"
         >
           {centerTitle}
@@ -185,7 +191,7 @@ export const CoinWheel: React.FC<CoinWheelProps> = ({
           x={cx}
           y={cy + 14}
           textAnchor="middle"
-          fill="#94A8AE"
+          fill="rgb(var(--imme-text2))"
           className="text-[10px] font-medium"
         >
           {resolvedSubtitle}

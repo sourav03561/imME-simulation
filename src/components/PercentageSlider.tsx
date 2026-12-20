@@ -12,16 +12,16 @@ export const PercentageSlider: React.FC<PercentageSliderProps> = ({
   label,
   description,
   value,
-  accentColor = '#00E5A0',
+  accentColor = 'rgb(var(--imme-accent))',
   onChange,
 }) => {
   return (
-    <div className="bg-[#10252B] border border-[#254047] rounded-[16px] p-4">
+    <div className="bg-imme-card border border-imme-border rounded-[16px] p-4">
       <div className="flex items-start justify-between gap-3 mb-3">
         <div>
-          <h3 className="text-[16px] font-semibold text-[#F5F8FA]">{label}</h3>
+          <h3 className="text-[16px] font-semibold text-imme-text">{label}</h3>
           {description && (
-            <p className="text-[12px] text-[#94A8AE] mt-0.5">{description}</p>
+            <p className="text-[12px] text-imme-text2 mt-0.5">{description}</p>
           )}
         </div>
         <div className="flex items-center gap-1.5 shrink-0">
@@ -46,8 +46,8 @@ export const PercentageSlider: React.FC<PercentageSliderProps> = ({
         style={
           {
             '--slider-accent': accentColor,
-            background: `linear-gradient(90deg, ${accentColor} ${value}%, #091B20 ${value}%)`,
-            border: '1px solid #254047',
+            background: `linear-gradient(90deg, ${accentColor} ${value}%, rgb(var(--imme-secondary)) ${value}%)`,
+            border: '1px solid rgb(var(--imme-border))',
           } as React.CSSProperties
         }
       />
@@ -61,8 +61,8 @@ export const PercentageSlider: React.FC<PercentageSliderProps> = ({
               onClick={() => onChange(preset)}
               className={`h-7 px-2 rounded-[8px] text-[11px] font-medium border transition whitespace-nowrap ${
                 value === preset
-                  ? 'border-[#00E5A0] bg-[#00E5A0]/15 text-[#00E5A0]'
-                  : 'border-[#254047] bg-[#091B20] text-[#94A8AE]'
+                  ? 'border-imme-accent bg-imme-accent/15 text-imme-accent'
+                  : 'border-imme-border bg-imme-secondary text-imme-text2'
               }`}
             >
               {preset}%
@@ -74,7 +74,7 @@ export const PercentageSlider: React.FC<PercentageSliderProps> = ({
             type="button"
             onClick={() => onChange(Math.max(0, value - 5))}
             aria-label={`Decrease ${label}`}
-            className="w-7 h-7 rounded-[8px] bg-[#091B20] border border-[#254047] text-[#F5F8FA] text-[13px] font-semibold flex items-center justify-center"
+            className="w-7 h-7 rounded-[8px] bg-imme-secondary border border-imme-border text-imme-text text-[13px] font-semibold flex items-center justify-center"
           >
             -
           </button>
@@ -82,7 +82,7 @@ export const PercentageSlider: React.FC<PercentageSliderProps> = ({
             type="button"
             onClick={() => onChange(Math.min(100, value + 5))}
             aria-label={`Increase ${label}`}
-            className="w-7 h-7 rounded-[8px] bg-[#091B20] border border-[#254047] text-[#F5F8FA] text-[13px] font-semibold flex items-center justify-center"
+            className="w-7 h-7 rounded-[8px] bg-imme-secondary border border-imme-border text-imme-text text-[13px] font-semibold flex items-center justify-center"
           >
             +
           </button>

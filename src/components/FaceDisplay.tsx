@@ -26,7 +26,7 @@ export const FaceDisplay: React.FC<FaceDisplayProps> = ({
   if (faceType === 'photo' && faceValue) {
     return (
       <div
-        className={`${dims} rounded-full overflow-hidden border-2 shrink-0 bg-[#091B20]`}
+        className={`${dims} rounded-full overflow-hidden border-2 shrink-0 bg-imme-secondary`}
         style={{ borderColor: color }}
       >
         <img
@@ -42,7 +42,7 @@ export const FaceDisplay: React.FC<FaceDisplayProps> = ({
     const level = faceValue.endsWith('3') ? 3 : faceValue.endsWith('2') ? 2 : 1;
     return (
       <div
-        className={`${dims} rounded-full flex items-center justify-center shrink-0 bg-[#091B20] border`}
+        className={`${dims} rounded-full flex items-center justify-center shrink-0 bg-imme-secondary border`}
         style={{ borderColor: `${color}66` }}
       >
         <svg viewBox="0 0 48 48" className="w-[82%] h-[82%]">
@@ -117,7 +117,7 @@ export const FaceDisplay: React.FC<FaceDisplayProps> = ({
 
   return (
     <div
-      className={`${dims} rounded-full flex items-center justify-center shrink-0 bg-[#091B20] border`}
+      className={`${dims} rounded-full flex items-center justify-center shrink-0 bg-imme-secondary border`}
       style={{ borderColor: `${color}55` }}
     >
       <span className="leading-none">{faceValue}</span>

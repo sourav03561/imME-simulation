@@ -18,16 +18,16 @@ export const MirrorComparisonBar: React.FC<MirrorComparisonBarProps> = ({
   rightValue,
   max = 9,
   leftColor = '#80B9E9',
-  rightColor = '#00E5A0',
+  rightColor = 'rgb(var(--imme-accent))',
   heightClass = 'h-3',
-  trackBgClass = 'bg-[#10252B]',
+  trackBgClass = 'bg-imme-card',
 }) => {
   const leftPct = Math.max(0, Math.min(100, (leftValue / max) * 100));
   const rightPct = Math.max(0, Math.min(100, (rightValue / max) * 100));
 
   return (
     <div
-      className={`w-full flex items-center ${heightClass} rounded-full ${trackBgClass} border border-[#254047] overflow-hidden`}
+      className={`w-full flex items-center ${heightClass} rounded-full ${trackBgClass} border border-imme-border overflow-hidden`}
     >
       <div className="w-1/2 h-full flex justify-end">
         <div
@@ -35,7 +35,7 @@ export const MirrorComparisonBar: React.FC<MirrorComparisonBarProps> = ({
           style={{ width: `${leftPct}%`, backgroundColor: leftColor }}
         />
       </div>
-      <div className="w-[2px] h-full bg-[#254047] shrink-0" />
+      <div className="w-[2px] h-full bg-imme-border shrink-0" />
       <div className="w-1/2 h-full flex justify-start">
         <div
           className="h-full transition-all duration-150 rounded-r-full"

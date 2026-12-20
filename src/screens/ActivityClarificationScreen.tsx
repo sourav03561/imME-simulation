@@ -51,30 +51,30 @@ export const ActivityClarificationScreen: React.FC<ActivityClarificationScreenPr
       }
     >
       <div className="pt-5 space-y-5 pb-6">
-        <div className="bg-[#10252B] border border-[#254047] rounded-[16px] p-4">
-          <span className="text-[11px] font-semibold uppercase tracking-wider text-[#94A8AE]">
+        <div className="bg-imme-card border border-imme-border rounded-[16px] p-4">
+          <span className="text-[11px] font-semibold uppercase tracking-wider text-imme-text2">
             {t.clarification.activityLabel}
           </span>
           {name && (
-            <p className="text-[16px] font-semibold text-[#F5F8FA] mt-1 leading-snug">
+            <p className="text-[16px] font-semibold text-imme-text mt-1 leading-snug">
               {name}
             </p>
           )}
-          <p className={`text-[14px] ${name ? 'text-[#94A8AE] mt-1' : 'text-[16px] font-semibold text-[#F5F8FA] mt-1'} leading-snug`}>
+          <p className={`text-[14px] ${name ? 'text-imme-text2 mt-1' : 'text-[16px] font-semibold text-imme-text mt-1'} leading-snug`}>
             {description}
           </p>
         </div>
 
-        <div className="bg-[#091B20] border border-[#00E5A0]/40 rounded-[16px] p-4 space-y-3">
-          <div className="flex items-center gap-2 text-[#00E5A0]">
+        <div className="bg-imme-secondary border border-imme-accent/40 rounded-[16px] p-4 space-y-3">
+          <div className="flex items-center gap-2 text-imme-accent">
             <Sparkles className="w-4 h-4" />
             <span className="text-[12px] font-semibold uppercase tracking-wider">
               {t.clarification.badge}
             </span>
           </div>
           <div className="flex items-start gap-2.5">
-            <HelpCircle className="w-5 h-5 text-[#00E5A0] shrink-0 mt-0.5" />
-            <h2 className="text-[18px] font-semibold text-[#F5F8FA] leading-snug">
+            <HelpCircle className="w-5 h-5 text-imme-accent shrink-0 mt-0.5" />
+            <h2 className="text-[18px] font-semibold text-imme-text leading-snug">
               {question}
             </h2>
           </div>
@@ -92,17 +92,17 @@ export const ActivityClarificationScreen: React.FC<ActivityClarificationScreenPr
                   }}
                   className={`w-full min-h-[48px] px-4 rounded-[12px] border flex items-center justify-between text-left transition ${
                     active
-                      ? 'bg-[#19363D] border-[#00E5A0] text-[#F5F8FA]'
-                      : 'bg-[#10252B] border-[#254047] text-[#94A8AE] hover:text-[#F5F8FA]'
+                      ? 'bg-imme-elevated border-imme-accent text-imme-text'
+                      : 'bg-imme-card border-imme-border text-imme-text2 hover:text-imme-text'
                   }`}
                 >
                   <span className="text-[14px] font-medium">{opt}</span>
                   <div
                     className={`w-5 h-5 rounded-full border flex items-center justify-center ${
-                      active ? 'bg-[#00E5A0] border-[#00E5A0]' : 'border-[#647C85]'
+                      active ? 'bg-imme-accent border-imme-accent' : 'border-imme-muted'
                     }`}
                   >
-                    {active && <Check className="w-3.5 h-3.5 text-[#050D12] stroke-[3]" />}
+                    {active && <Check className="w-3.5 h-3.5 text-imme-on-accent stroke-[3]" />}
                   </div>
                 </button>
               );
@@ -111,7 +111,7 @@ export const ActivityClarificationScreen: React.FC<ActivityClarificationScreenPr
         </div>
 
         <div>
-          <label className="block text-[13px] font-medium text-[#94A8AE] mb-1.5">
+          <label className="block text-[13px] font-medium text-imme-text2 mb-1.5">
             {t.clarification.additionalLabel}
           </label>
           <textarea
@@ -119,24 +119,24 @@ export const ActivityClarificationScreen: React.FC<ActivityClarificationScreenPr
             value={context}
             onChange={(e) => setContext(e.target.value)}
             placeholder={t.clarification.additionalPlaceholder}
-            className="w-full p-3.5 rounded-[12px] bg-[#091B20] border border-[#254047] text-[14px] text-[#F5F8FA] placeholder:text-[#647C85] focus:outline-none focus:border-[#00E5A0] resize-none"
+            className="w-full p-3.5 rounded-[12px] bg-imme-secondary border border-imme-border text-[14px] text-imme-text placeholder:text-imme-muted focus:outline-none focus:border-imme-accent resize-none"
           />
         </div>
 
-        {error && <p className="text-[12px] text-[#E78F89]">{error}</p>}
+        {error && <p className="text-[12px] text-imme-danger">{error}</p>}
 
         <div className="space-y-3">
           <button
             type="button"
             onClick={handleContinue}
-            className="w-full min-h-[52px] rounded-[12px] bg-[#00E5A0] text-[#050D12] font-semibold text-[15px]"
+            className="w-full min-h-[52px] rounded-[12px] bg-imme-accent text-imme-on-accent font-semibold text-[15px]"
           >
             {t.common.continue}
           </button>
           <button
             type="button"
             onClick={onChooseManually}
-            className="w-full min-h-[48px] rounded-[12px] bg-[#10252B] border border-[#254047] text-[#F5F8FA] font-medium text-[14px]"
+            className="w-full min-h-[48px] rounded-[12px] bg-imme-card border border-imme-border text-imme-text font-medium text-[14px]"
           >
             {t.clarification.chooseManually}
           </button>

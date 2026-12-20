@@ -27,17 +27,17 @@ export const ConfirmationDialog: React.FC<ConfirmationDialogProps> = ({
   if (!isOpen) return null;
 
   return (
-    <div className="absolute inset-0 z-50 flex items-center justify-center p-5 bg-[#02070A]/80 backdrop-blur-sm">
-      <div className="w-full max-w-[330px] bg-[#10252B] border border-[#254047] rounded-[20px] p-5 shadow-2xl">
+    <div className="absolute inset-0 z-50 flex items-center justify-center p-5 bg-imme-outer/80 backdrop-blur-sm">
+      <div className="w-full max-w-[330px] bg-imme-card border border-imme-border rounded-[20px] p-5 shadow-2xl">
         <div className="flex items-start gap-3">
           {destructive && (
-            <div className="w-10 h-10 rounded-full bg-[#E78F89]/15 border border-[#E78F89]/40 flex items-center justify-center shrink-0">
-              <AlertTriangle className="w-5 h-5 text-[#E78F89]" />
+            <div className="w-10 h-10 rounded-full bg-imme-danger/15 border border-imme-danger/40 flex items-center justify-center shrink-0">
+              <AlertTriangle className="w-5 h-5 text-imme-danger" />
             </div>
           )}
           <div>
-            <h3 className="text-[18px] font-semibold text-[#F5F8FA] leading-snug">{title}</h3>
-            <p className="text-[14px] text-[#94A8AE] mt-1.5 leading-relaxed">{message}</p>
+            <h3 className="text-[18px] font-semibold text-imme-text leading-snug">{title}</h3>
+            <p className="text-[14px] text-imme-text2 mt-1.5 leading-relaxed">{message}</p>
           </div>
         </div>
 
@@ -45,7 +45,7 @@ export const ConfirmationDialog: React.FC<ConfirmationDialogProps> = ({
           <button
             type="button"
             onClick={onCancel}
-            className="flex-1 min-h-[46px] rounded-[12px] bg-[#091B20] border border-[#254047] text-[14px] font-medium text-[#F5F8FA] hover:bg-[#19363D] transition"
+            className="flex-1 min-h-[46px] rounded-[12px] bg-imme-secondary border border-imme-border text-[14px] font-medium text-imme-text hover:bg-imme-elevated transition"
           >
             {cancelLabel ?? t.common.cancel}
           </button>
@@ -54,8 +54,8 @@ export const ConfirmationDialog: React.FC<ConfirmationDialogProps> = ({
             onClick={onConfirm}
             className={`flex-1 min-h-[46px] rounded-[12px] text-[14px] font-semibold transition ${
               destructive
-                ? 'bg-[#E78F89] text-[#050D12] hover:opacity-90'
-                : 'bg-[#00E5A0] text-[#050D12] hover:opacity-90'
+                ? 'bg-imme-danger text-imme-on-accent hover:opacity-90'
+                : 'bg-imme-accent text-imme-on-accent hover:opacity-90'
             }`}
           >
             {confirmLabel ?? t.common.confirm}

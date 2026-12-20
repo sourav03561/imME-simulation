@@ -65,8 +65,8 @@ export const ActivityPeopleScreen: React.FC<ActivityPeopleScreenProps> = ({
             onClick={() => onChange('alone', [])}
             className={`min-h-[84px] p-4 rounded-[16px] border flex flex-col items-center justify-center gap-2 transition ${
               mode === 'alone'
-                ? 'bg-[#19363D] border-[#00E5A0] text-[#00E5A0] shadow-[0_0_16px_rgba(0,229,160,0.15)]'
-                : 'bg-[#10252B] border-[#254047] text-[#94A8AE]'
+                ? 'bg-imme-elevated border-imme-accent text-imme-accent shadow-[0_0_16px_rgb(var(--imme-accent)/0.15)]'
+                : 'bg-imme-card border-imme-border text-imme-text2'
             }`}
           >
             <User className="w-6 h-6" />
@@ -78,8 +78,8 @@ export const ActivityPeopleScreen: React.FC<ActivityPeopleScreenProps> = ({
             onClick={() => onChange('with-others', people)}
             className={`min-h-[84px] p-4 rounded-[16px] border flex flex-col items-center justify-center gap-2 transition ${
               mode === 'with-others'
-                ? 'bg-[#19363D] border-[#00E5A0] text-[#00E5A0] shadow-[0_0_16px_rgba(0,229,160,0.15)]'
-                : 'bg-[#10252B] border-[#254047] text-[#94A8AE]'
+                ? 'bg-imme-elevated border-imme-accent text-imme-accent shadow-[0_0_16px_rgb(var(--imme-accent)/0.15)]'
+                : 'bg-imme-card border-imme-border text-imme-text2'
             }`}
           >
             <Users className="w-6 h-6" />
@@ -92,32 +92,32 @@ export const ActivityPeopleScreen: React.FC<ActivityPeopleScreenProps> = ({
             {/* Added People List */}
             {people.length > 0 && (
               <div className="space-y-2.5">
-                <h3 className="text-[13px] font-semibold text-[#94A8AE]">
+                <h3 className="text-[13px] font-semibold text-imme-text2">
                   {formatTemplate(t.people.addedCount, { n: people.length })}
                 </h3>
                 {people.map((person) => (
                   <div
                     key={person.id}
-                    className="bg-[#10252B] border border-[#254047] rounded-[14px] p-3.5 flex items-start justify-between gap-3"
+                    className="bg-imme-card border border-imme-border rounded-[14px] p-3.5 flex items-start justify-between gap-3"
                   >
                     <div className="min-w-0">
                       <div className="flex items-center gap-2">
-                        <p className="text-[15px] font-semibold text-[#F5F8FA] truncate">
+                        <p className="text-[15px] font-semibold text-imme-text truncate">
                           {person.name}
                         </p>
-                        <span className="text-[11px] font-medium px-2 py-0.5 rounded-full bg-[#091B20] border border-[#254047] text-[#00E5A0]">
+                        <span className="text-[11px] font-medium px-2 py-0.5 rounded-full bg-imme-secondary border border-imme-border text-imme-accent">
                           {t.people.relationships[person.relationship]}
                         </span>
                       </div>
                       {person.notes && (
-                        <p className="text-[12px] text-[#94A8AE] mt-1">{person.notes}</p>
+                        <p className="text-[12px] text-imme-text2 mt-1">{person.notes}</p>
                       )}
                     </div>
                     <button
                       type="button"
                       onClick={() => handleRemovePerson(person.id)}
                       aria-label={`Remove ${person.name}`}
-                      className="w-9 h-9 rounded-[10px] flex items-center justify-center text-[#E78F89] hover:bg-[#E78F89]/15 shrink-0"
+                      className="w-9 h-9 rounded-[10px] flex items-center justify-center text-imme-danger hover:bg-imme-danger/15 shrink-0"
                     >
                       <Trash2 className="w-4 h-4" />
                     </button>
@@ -127,12 +127,12 @@ export const ActivityPeopleScreen: React.FC<ActivityPeopleScreenProps> = ({
             )}
 
             {/* Add Person Form */}
-            <div className="bg-[#10252B] border border-[#254047] rounded-[16px] p-4 space-y-3">
-              <h3 className="text-[15px] font-semibold text-[#F5F8FA]">
+            <div className="bg-imme-card border border-imme-border rounded-[16px] p-4 space-y-3">
+              <h3 className="text-[15px] font-semibold text-imme-text">
                 {t.people.addPerson}
               </h3>
               <div>
-                <label className="block text-[12px] text-[#94A8AE] mb-1">
+                <label className="block text-[12px] text-imme-text2 mb-1">
                   {t.people.nameLabel}
                 </label>
                 <input
@@ -140,12 +140,12 @@ export const ActivityPeopleScreen: React.FC<ActivityPeopleScreenProps> = ({
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder={t.people.namePlaceholder}
-                  className="w-full h-[48px] px-3.5 rounded-[12px] bg-[#091B20] border border-[#254047] text-[14px] text-[#F5F8FA] placeholder:text-[#647C85] focus:outline-none focus:border-[#00E5A0]"
+                  className="w-full h-[48px] px-3.5 rounded-[12px] bg-imme-secondary border border-imme-border text-[14px] text-imme-text placeholder:text-imme-muted focus:outline-none focus:border-imme-accent"
                 />
               </div>
 
               <div>
-                <label className="block text-[12px] text-[#94A8AE] mb-1.5">
+                <label className="block text-[12px] text-imme-text2 mb-1.5">
                   {t.people.relationshipLabel}
                 </label>
                 <div className="flex flex-wrap gap-1.5">
@@ -158,8 +158,8 @@ export const ActivityPeopleScreen: React.FC<ActivityPeopleScreenProps> = ({
                         onClick={() => setRelationship(rel)}
                         className={`px-3 py-1.5 rounded-[10px] text-[12px] font-medium border transition ${
                           active
-                            ? 'bg-[#00E5A0] text-[#050D12] border-[#00E5A0]'
-                            : 'bg-[#091B20] text-[#94A8AE] border-[#254047]'
+                            ? 'bg-imme-accent text-imme-on-accent border-imme-accent'
+                            : 'bg-imme-secondary text-imme-text2 border-imme-border'
                         }`}
                       >
                         {t.people.relationships[rel]}
@@ -170,7 +170,7 @@ export const ActivityPeopleScreen: React.FC<ActivityPeopleScreenProps> = ({
               </div>
 
               <div>
-                <label className="block text-[12px] text-[#94A8AE] mb-1">
+                <label className="block text-[12px] text-imme-text2 mb-1">
                   {t.people.notesLabel}
                 </label>
                 <input
@@ -178,7 +178,7 @@ export const ActivityPeopleScreen: React.FC<ActivityPeopleScreenProps> = ({
                   value={notes}
                   onChange={(e) => setNotes(e.target.value)}
                   placeholder={t.people.notesPlaceholder}
-                  className="w-full h-[46px] px-3.5 rounded-[12px] bg-[#091B20] border border-[#254047] text-[14px] text-[#F5F8FA] placeholder:text-[#647C85] focus:outline-none focus:border-[#00E5A0]"
+                  className="w-full h-[46px] px-3.5 rounded-[12px] bg-imme-secondary border border-imme-border text-[14px] text-imme-text placeholder:text-imme-muted focus:outline-none focus:border-imme-accent"
                 />
               </div>
 
@@ -186,7 +186,7 @@ export const ActivityPeopleScreen: React.FC<ActivityPeopleScreenProps> = ({
                 type="button"
                 disabled={!name.trim()}
                 onClick={handleAddPerson}
-                className="w-full min-h-[46px] rounded-[12px] bg-[#19363D] border border-[#00E5A0]/50 text-[#00E5A0] font-semibold text-[14px] flex items-center justify-center gap-1.5 disabled:opacity-40"
+                className="w-full min-h-[46px] rounded-[12px] bg-imme-elevated border border-imme-accent/50 text-imme-accent font-semibold text-[14px] flex items-center justify-center gap-1.5 disabled:opacity-40"
               >
                 <Plus className="w-4 h-4" />
                 {t.people.addPersonBtn}
@@ -203,7 +203,7 @@ export const ActivityPeopleScreen: React.FC<ActivityPeopleScreenProps> = ({
             }
             onContinue();
           }}
-          className="w-full min-h-[52px] rounded-[12px] bg-[#00E5A0] text-[#050D12] font-semibold text-[15px] flex items-center justify-center gap-2 shadow-[0_0_20px_rgba(0,229,160,0.28)] active:scale-[0.98] transition"
+          className="w-full min-h-[52px] rounded-[12px] bg-imme-accent text-imme-on-accent font-semibold text-[15px] flex items-center justify-center gap-2 shadow-[0_0_20px_rgb(var(--imme-accent)/0.28)] active:scale-[0.98] transition"
         >
           {t.common.continue}
           <ArrowRight className="w-4 h-4" />

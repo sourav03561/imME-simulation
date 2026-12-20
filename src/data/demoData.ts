@@ -13,6 +13,7 @@ export function createBlankProfile(email = ''): UserProfile {
     dateOfBirth: '',
     photoDataUrl: null,
     language: null,
+    theme: 'emerald',
     gender: {
       sliderPosition: 50,
       confirmedIdentity: null,
@@ -100,6 +101,7 @@ export function createDemoProfile(): UserProfile {
     dateOfBirth: '1994-06-15',
     photoDataUrl: null,
     language: 'english',
+    theme: 'emerald',
     gender: {
       sliderPosition: 90,
       confirmedIdentity: 'nonbinary',

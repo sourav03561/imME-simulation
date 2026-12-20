@@ -74,19 +74,19 @@ export const Cms6Screen: React.FC<Cms6ScreenProps> = ({
     >
       <div className="min-h-full flex flex-col justify-between pt-5 pb-4 gap-6">
         <div className="space-y-5">
-          <div className="bg-[#091B20] border border-[#254047] rounded-[14px] p-4">
-            <p className="text-[13px] text-[#94A8AE] leading-relaxed">
+          <div className="bg-imme-secondary border border-imme-border rounded-[14px] p-4">
+            <p className="text-[13px] text-imme-text2 leading-relaxed">
               {t.cms6.intro}
             </p>
           </div>
 
           {/* Interactive Awareness Spectrum Card */}
-          <div className="bg-[#10252B] border border-[#254047] rounded-[20px] p-5 space-y-6 shadow-[0_12px_36px_rgba(0,0,0,0.35)]">
+          <div className="bg-imme-card border border-imme-border rounded-[20px] p-5 space-y-6 shadow-[0_12px_36px_rgb(var(--imme-shadow-tint)/0.35)]">
             <div className="flex items-center justify-between">
-              <span className="text-[12px] font-semibold uppercase tracking-wider text-[#94A8AE]">
+              <span className="text-[12px] font-semibold uppercase tracking-wider text-imme-text2">
                 {t.cms6.cardTitle}
               </span>
-              <span className="px-2.5 py-1 rounded-full bg-[#091B20] border border-[#254047] text-[11px] font-medium text-[#F5F8FA]">
+              <span className="px-2.5 py-1 rounded-full bg-imme-secondary border border-imme-border text-[11px] font-medium text-imme-text">
                 {neutralLabel}
               </span>
             </div>
@@ -94,33 +94,33 @@ export const Cms6Screen: React.FC<Cms6ScreenProps> = ({
             {/* Dual Endpoint Readout Cards */}
             <div className="grid grid-cols-2 gap-3">
               <div
-                className={`p-3.5 rounded-[14px] bg-[#091B20] border transition text-center ${
-                  localSpectrum < 50 ? 'border-[#94A8AE]/70' : 'border-[#254047]'
+                className={`p-3.5 rounded-[14px] bg-imme-secondary border transition text-center ${
+                  localSpectrum < 50 ? 'border-imme-text2/70' : 'border-imme-border'
                 }`}
               >
-                <div className="inline-flex items-center justify-center gap-1.5 text-[#94A8AE]">
+                <div className="inline-flex items-center justify-center gap-1.5 text-imme-text2">
                   <CircleDashed className="w-4 h-4 shrink-0" />
-                  <span className="text-[13px] font-bold tracking-tight text-[#F5F8FA]">
+                  <span className="text-[13px] font-bold tracking-tight text-imme-text">
                     mindLESS
                   </span>
                 </div>
-                <p className="text-[28px] font-bold text-[#94A8AE] mt-1.5 leading-none tabular-nums">
+                <p className="text-[28px] font-bold text-imme-text2 mt-1.5 leading-none tabular-nums">
                   {mindlessPct}%
                 </p>
               </div>
 
               <div
-                className={`p-3.5 rounded-[14px] bg-[#091B20] border transition text-center ${
-                  localSpectrum > 50 ? 'border-[#00BFA5]/70' : 'border-[#254047]'
+                className={`p-3.5 rounded-[14px] bg-imme-secondary border transition text-center ${
+                  localSpectrum > 50 ? 'border-imme-accent2/70' : 'border-imme-border'
                 }`}
               >
-                <div className="inline-flex items-center justify-center gap-1.5 text-[#00BFA5]">
+                <div className="inline-flex items-center justify-center gap-1.5 text-imme-accent2">
                   <CircleDot className="w-4 h-4 shrink-0" />
-                  <span className="text-[13px] font-bold tracking-tight text-[#F5F8FA]">
+                  <span className="text-[13px] font-bold tracking-tight text-imme-text">
                     MINDfull
                   </span>
                 </div>
-                <p className="text-[28px] font-bold text-[#00BFA5] mt-1.5 leading-none tabular-nums">
+                <p className="text-[28px] font-bold text-imme-accent2 mt-1.5 leading-none tabular-nums">
                   {mindfullPct}%
                 </p>
               </div>
@@ -128,13 +128,13 @@ export const Cms6Screen: React.FC<Cms6ScreenProps> = ({
 
             {/* Live Split Bar */}
             <div className="space-y-1.5">
-              <div className="w-full h-2.5 rounded-full bg-[#091B20] border border-[#254047] overflow-hidden flex">
+              <div className="w-full h-2.5 rounded-full bg-imme-secondary border border-imme-border overflow-hidden flex">
                 <div
-                  className="h-full bg-[#94A8AE] transition-all duration-150"
+                  className="h-full bg-imme-text2 transition-all duration-150"
                   style={{ width: `${mindlessPct}%` }}
                 />
                 <div
-                  className="h-full bg-[#00BFA5] transition-all duration-150"
+                  className="h-full bg-imme-accent2 transition-all duration-150"
                   style={{ width: `${mindfullPct}%` }}
                 />
               </div>
@@ -153,9 +153,9 @@ export const Cms6Screen: React.FC<Cms6ScreenProps> = ({
                 className="imme-slider"
                 style={
                   {
-                    '--slider-accent': '#00BFA5',
+                    '--slider-accent': 'rgb(var(--imme-accent2))',
                     background:
-                      'linear-gradient(90deg, #647C85 0%, #254047 50%, #00BFA5 100%)',
+                      'linear-gradient(90deg, rgb(var(--imme-muted)) 0%, rgb(var(--imme-border)) 50%, rgb(var(--imme-accent2)) 100%)',
                   } as React.CSSProperties
                 }
               />
@@ -164,21 +164,21 @@ export const Cms6Screen: React.FC<Cms6ScreenProps> = ({
                 <button
                   type="button"
                   onClick={() => handleSliderChange(0)}
-                  className="text-[#94A8AE] hover:text-[#F5F8FA] py-1"
+                  className="text-imme-text2 hover:text-imme-text py-1"
                 >
                   ← mindLESS
                 </button>
                 <button
                   type="button"
                   onClick={() => handleSliderChange(50)}
-                  className="px-3 py-1 rounded-full bg-[#091B20] border border-[#254047] text-[11px] text-[#F5F8FA] hover:border-[#94A8AE]"
+                  className="px-3 py-1 rounded-full bg-imme-secondary border border-imme-border text-[11px] text-imme-text hover:border-imme-text2"
                 >
                   {t.cms6.balancedChip}
                 </button>
                 <button
                   type="button"
                   onClick={() => handleSliderChange(100)}
-                  className="text-[#00BFA5] hover:text-[#00E5A0] py-1"
+                  className="text-imme-accent2 hover:text-imme-accent py-1"
                 >
                   MINDfull →
                 </button>
@@ -191,7 +191,7 @@ export const Cms6Screen: React.FC<Cms6ScreenProps> = ({
         <button
           type="button"
           onClick={handleContinue}
-          className="w-full min-h-[54px] rounded-[12px] bg-[#00E5A0] text-[#050D12] font-semibold text-[15px] flex items-center justify-center gap-2 shadow-[0_0_20px_rgba(0,229,160,0.28)] active:scale-[0.98] transition"
+          className="w-full min-h-[54px] rounded-[12px] bg-imme-accent text-imme-on-accent font-semibold text-[15px] flex items-center justify-center gap-2 shadow-[0_0_20px_rgb(var(--imme-accent)/0.28)] active:scale-[0.98] transition"
         >
           {continueLabel ?? t.review.saveActivity}
           <ArrowRight className="w-4 h-4" />

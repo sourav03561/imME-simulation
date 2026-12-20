@@ -23,13 +23,13 @@ export const BottomNavigation: React.FC<BottomNavigationProps> = ({
   return (
     <nav
       aria-label={t.nav.primaryAria}
-      className="absolute bottom-0 inset-x-0 bg-[#091B20]/95 backdrop-blur-lg border-t border-[#254047] px-2 pt-2 pb-[max(10px,env(safe-area-inset-bottom))] flex items-end justify-around"
+      className="absolute bottom-0 inset-x-0 bg-imme-secondary/95 backdrop-blur-lg border-t border-imme-border px-2 pt-2 pb-[max(10px,env(safe-area-inset-bottom))] flex items-end justify-around"
     >
       <button
         type="button"
         onClick={() => onNavigate('home')}
         className={`min-w-[56px] min-h-[44px] flex flex-col items-center justify-center gap-1 rounded-[12px] transition ${
-          isHome ? 'text-[#00E5A0]' : 'text-[#94A8AE] hover:text-[#F5F8FA]'
+          isHome ? 'text-imme-accent' : 'text-imme-text2 hover:text-imme-text'
         }`}
       >
         <Home className="w-5 h-5" />
@@ -40,7 +40,7 @@ export const BottomNavigation: React.FC<BottomNavigationProps> = ({
         type="button"
         onClick={() => onNavigate('history')}
         className={`min-w-[56px] min-h-[44px] flex flex-col items-center justify-center gap-1 rounded-[12px] transition ${
-          isHistory ? 'text-[#00E5A0]' : 'text-[#94A8AE] hover:text-[#F5F8FA]'
+          isHistory ? 'text-imme-accent' : 'text-imme-text2 hover:text-imme-text'
         }`}
       >
         <Clock className="w-5 h-5" />
@@ -54,17 +54,17 @@ export const BottomNavigation: React.FC<BottomNavigationProps> = ({
         aria-label={t.nav.logActivityAria}
         className="relative -mt-6 flex flex-col items-center justify-center group"
       >
-        <div className="w-14 h-14 rounded-full bg-gradient-to-br from-[#00E5A0] to-[#00BFA5] text-[#050D12] flex items-center justify-center shadow-[0_0_24px_rgba(0,229,160,0.45)] border-4 border-[#050D12] group-active:scale-95 transition">
+        <div className="w-14 h-14 rounded-full bg-gradient-to-br from-imme-accent to-imme-accent2 text-imme-on-accent flex items-center justify-center shadow-[0_0_24px_rgb(var(--imme-accent)/0.45)] border-4 border-imme-bg group-active:scale-95 transition">
           <Plus className="w-7 h-7 stroke-[2.5]" />
         </div>
-        <span className="text-[11px] font-semibold text-[#00E5A0] mt-1">{t.nav.log}</span>
+        <span className="text-[11px] font-semibold text-imme-accent mt-1">{t.nav.log}</span>
       </button>
 
       <button
         type="button"
         onClick={() => onNavigate('intelligence')}
         className={`min-w-[56px] min-h-[44px] flex flex-col items-center justify-center gap-1 rounded-[12px] transition ${
-          isIntel ? 'text-[#00E5A0]' : 'text-[#94A8AE] hover:text-[#F5F8FA]'
+          isIntel ? 'text-imme-accent' : 'text-imme-text2 hover:text-imme-text'
         }`}
       >
         <Activity className="w-5 h-5" />
@@ -75,7 +75,7 @@ export const BottomNavigation: React.FC<BottomNavigationProps> = ({
         type="button"
         onClick={() => onNavigate('settings')}
         className={`min-w-[56px] min-h-[44px] flex flex-col items-center justify-center gap-1 rounded-[12px] transition ${
-          isProfile ? 'text-[#00E5A0]' : 'text-[#94A8AE] hover:text-[#F5F8FA]'
+          isProfile ? 'text-imme-accent' : 'text-imme-text2 hover:text-imme-text'
         }`}
       >
         <User className="w-5 h-5" />

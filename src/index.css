@@ -3,16 +3,122 @@
 @tailwind utilities;
 
 @layer base {
-  :root {
+  :root,
+  :root[data-theme='emerald'] {
     color-scheme: dark;
+    --imme-outer: 2 7 10;
+    --imme-bg: 5 13 18;
+    --imme-secondary: 9 27 32;
+    --imme-card: 16 37 43;
+    --imme-elevated: 25 54 61;
+    --imme-accent: 0 229 160;
+    --imme-accent2: 0 191 165;
+    --imme-on-accent: 5 13 18;
+    --imme-text: 245 248 250;
+    --imme-text2: 148 168 174;
+    --imme-muted: 100 124 133;
+    --imme-border: 37 64 71;
+    --imme-danger: 231 143 137;
+    --imme-shadow-tint: 0 0 0;
+  }
+
+  :root[data-theme='midnight'] {
+    color-scheme: dark;
+    --imme-outer: 5 6 13;
+    --imme-bg: 10 13 22;
+    --imme-secondary: 17 22 38;
+    --imme-card: 23 30 50;
+    --imme-elevated: 33 42 69;
+    --imme-accent: 129 140 248;
+    --imme-accent2: 56 189 248;
+    --imme-on-accent: 7 10 20;
+    --imme-text: 241 245 249;
+    --imme-text2: 163 177 204;
+    --imme-muted: 110 126 156;
+    --imme-border: 42 53 84;
+    --imme-danger: 248 113 113;
+    --imme-shadow-tint: 0 0 0;
+  }
+
+  :root[data-theme='obsidian'] {
+    color-scheme: dark;
+    --imme-outer: 7 7 8;
+    --imme-bg: 14 14 17;
+    --imme-secondary: 22 22 27;
+    --imme-card: 30 31 38;
+    --imme-elevated: 41 42 51;
+    --imme-accent: 245 185 66;
+    --imme-accent2: 224 145 50;
+    --imme-on-accent: 14 14 17;
+    --imme-text: 247 245 240;
+    --imme-text2: 179 174 164;
+    --imme-muted: 122 117 107;
+    --imme-border: 50 51 61;
+    --imme-danger: 239 128 120;
+    --imme-shadow-tint: 0 0 0;
+  }
+
+  :root[data-theme='ocean'] {
+    color-scheme: dark;
+    --imme-outer: 4 10 18;
+    --imme-bg: 7 19 32;
+    --imme-secondary: 13 30 51;
+    --imme-card: 19 40 66;
+    --imme-elevated: 27 55 89;
+    --imme-accent: 56 189 248;
+    --imme-accent2: 45 212 191;
+    --imme-on-accent: 6 19 32;
+    --imme-text: 240 247 255;
+    --imme-text2: 154 180 208;
+    --imme-muted: 98 127 158;
+    --imme-border: 36 65 102;
+    --imme-danger: 244 132 132;
+    --imme-shadow-tint: 0 0 0;
+  }
+
+  :root[data-theme='daylight'] {
+    color-scheme: light;
+    --imme-outer: 227 236 239;
+    --imme-bg: 244 248 249;
+    --imme-secondary: 232 240 242;
+    --imme-card: 255 255 255;
+    --imme-elevated: 220 232 236;
+    --imme-accent: 0 153 110;
+    --imme-accent2: 0 127 107;
+    --imme-on-accent: 255 255 255;
+    --imme-text: 15 31 38;
+    --imme-text2: 72 96 105;
+    --imme-muted: 112 135 144;
+    --imme-border: 207 224 229;
+    --imme-danger: 201 74 74;
+    --imme-shadow-tint: 15 31 38;
+  }
+
+  :root[data-theme='sand'] {
+    color-scheme: light;
+    --imme-outer: 234 227 216;
+    --imme-bg: 250 247 242;
+    --imme-secondary: 241 234 224;
+    --imme-card: 255 255 255;
+    --imme-elevated: 232 223 209;
+    --imme-accent: 201 93 58;
+    --imme-accent2: 176 74 40;
+    --imme-on-accent: 255 255 255;
+    --imme-text: 36 29 24;
+    --imme-text2: 99 88 79;
+    --imme-muted: 138 126 116;
+    --imme-border: 222 211 196;
+    --imme-danger: 196 69 69;
+    --imme-shadow-tint: 36 29 24;
   }
 
   html,
   body {
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    background-color: #03080b;
-    color: #f5f8fa;
+    background-color: rgb(var(--imme-outer));
+    color: rgb(var(--imme-text));
     -webkit-tap-highlight-color: transparent;
+    transition: background-color 0.22s ease, color 0.22s ease;
   }
 }
 
@@ -24,7 +130,7 @@
   background: transparent;
 }
 .imme-scroll::-webkit-scrollbar-thumb {
-  background: rgba(37, 64, 71, 0.7);
+  background: rgb(var(--imme-border) / 0.7);
   border-radius: 9999px;
 }
 
@@ -55,9 +161,10 @@ input[type='range'].imme-slider::-webkit-slider-thumb {
   width: 26px;
   height: 26px;
   border-radius: 50%;
-  background: #f5f8fa;
-  border: 3px solid var(--slider-accent, #00e5a0);
-  box-shadow: 0 0 12px rgba(0, 229, 160, 0.45);
+  background: #ffffff;
+  border: 3px solid var(--slider-accent, rgb(var(--imme-accent)));
+  box-shadow: 0 2px 8px rgb(var(--imme-shadow-tint) / 0.25),
+    0 0 12px rgb(var(--imme-accent) / 0.4);
   cursor: pointer;
   transition: transform 0.15s ease, box-shadow 0.15s ease;
 }
@@ -70,10 +177,16 @@ input[type='range'].imme-slider::-moz-range-thumb {
   width: 26px;
   height: 26px;
   border-radius: 50%;
-  background: #f5f8fa;
-  border: 3px solid var(--slider-accent, #00e5a0);
-  box-shadow: 0 0 12px rgba(0, 229, 160, 0.45);
+  background: #ffffff;
+  border: 3px solid var(--slider-accent, rgb(var(--imme-accent)));
+  box-shadow: 0 2px 8px rgb(var(--imme-shadow-tint) / 0.25),
+    0 0 12px rgb(var(--imme-accent) / 0.4);
   cursor: pointer;
+}
+
+/* Crisp subtle surface elevation on light themes */
+:root[data-theme-mode='light'] .bg-imme-card {
+  box-shadow: 0 1px 3px rgb(var(--imme-shadow-tint) / 0.05);
 }
 
 @keyframes pulseRing {

@@ -4,6 +4,7 @@ import {
   DZId,
   LanguageOption,
   ScreenId,
+  ThemeOption,
   UserProfile,
 } from './types/imme';
 import {
@@ -18,15 +19,18 @@ import {
   loadLanguage,
   loadProfile,
   loadSession,
+  loadTheme,
   resetToDemoData,
   saveActivities,
   saveLanguage,
   saveProfile,
   saveSession,
+  saveTheme,
 } from './utils/storage';
 import { interpretActivityDescription } from './utils/aiEngine';
 import { addDaysToDateStr, calculateDurationMinutes } from './utils/timeUtils';
 import { I18nProvider, useI18n } from './i18n/I18nContext';
+import { DEFAULT_THEME, ThemeProvider, applyThemeToDocument } from './data/themes';
 
 // Screens
 import { SplashScreen } from './screens/SplashScreen';
@@ -62,23 +66,38 @@ export function App() {
   const [selectedLanguage, setSelectedLanguage] = useState<LanguageOption | null>(() => {
     return loadLanguage() || loadProfile()?.language || null;
   });
+  const [selectedTheme, setSelectedTheme] = useState<ThemeOption>(() => {
+    return loadTheme() || loadProfile()?.theme || DEFAULT_THEME;
+  });
+
+  useEffect(() => {
+    applyThemeToDocument(selectedTheme);
+  }, [selectedTheme]);
 
   return (
-    <I18nProvider language={selectedLanguage}>
-      <AppInner
-        selectedLanguage={selectedLanguage}
-        setSelectedLanguage={setSelectedLanguage}
-      />
-    </I18nProvider>
+    <ThemeProvider theme={selectedTheme}>
+      <I18nProvider language={selectedLanguage}>
+        <AppInner
+          selectedLanguage={selectedLanguage}
+          setSelectedLanguage={setSelectedLanguage}
+          selectedTheme={selectedTheme}
+          setSelectedTheme={setSelectedTheme}
+        />
+      </I18nProvider>
+    </ThemeProvider>
   );
 }
 
 function AppInner({
   selectedLanguage,
   setSelectedLanguage,
+  selectedTheme,
+  setSelectedTheme,
 }: {
   selectedLanguage: LanguageOption | null;
   setSelectedLanguage: React.Dispatch<React.SetStateAction<LanguageOption | null>>;
+  selectedTheme: ThemeOption;
+  setSelectedTheme: React.Dispatch<React.SetStateAction<ThemeOption>>;
 }) {
   const { t } = useI18n();
   const [screen, setScreen] = useState<ScreenId>('splash');
@@ -96,7 +115,9 @@ function AppInner({
   const [profileFlowMode, setProfileFlowMode] = useState<
     'onboarding' | 'review-edit' | 'settings-edit'
   >('onboarding');
-  const [profileInitialSection, setProfileInitialSection] = useState<'personal' | 'language'>('personal');
+  const [profileInitialSection, setProfileInitialSection] = useState<
+    'personal' | 'language' | 'theme'
+  >('personal');
 
   const [draft, setDraft] = useState<ActivityRecord>(() => createEmptyActivityDraft());
   const [clarificationMeta, setClarificationMeta] = useState<{
@@ -131,6 +152,10 @@ function AppInner({
       setSelectedLanguage(next.language);
       saveLanguage(next.language);
     }
+    if (next.theme) {
+      setSelectedTheme(next.theme);
+      saveTheme(next.theme);
+    }
   };
 
   // Account entry handlers
@@ -138,6 +163,7 @@ function AppInner({
     const blank: UserProfile = {
       ...createBlankProfile(email),
       language: selectedLanguage,
+      theme: selectedTheme,
     };
     setProfile(blank);
     setActivities([]);
@@ -972,12 +998,18 @@ function AppInner({
             setProfileInitialSection('language');
             setScreen('profile');
           }}
+          onUpdateTheme={(themeId) => {
+            setSelectedTheme(themeId);
+            saveTheme(themeId);
+            updateProfile({ ...profile, theme: themeId });
+          }}
           onLogActivity={startNewActivity}
           onResetDemoData={() => {
             const activeLang = selectedLanguage ?? 'english';
             const demo = resetToDemoData(activeLang);
             setProfile(demo.profile);
             setSelectedLanguage(activeLang);
+            setSelectedTheme(demo.profile.theme ?? DEFAULT_THEME);
             setActivities(demo.activities);
             setHasStoredProfile(true);
           }}
@@ -987,6 +1019,7 @@ function AppInner({
             setActivities([]);
             setHasStoredProfile(false);
             setSelectedLanguage(null);
+            setSelectedTheme(DEFAULT_THEME);
             setScreen('language');
           }}
           onSignOut={() => {

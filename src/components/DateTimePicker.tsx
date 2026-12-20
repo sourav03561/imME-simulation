@@ -150,51 +150,51 @@ export const DateTimePicker: React.FC<DateTimePickerProps> = ({
 
   return (
     <div className="space-y-4">
-      <div className="bg-[#10252B] border border-[#254047] rounded-[16px] p-4 space-y-4">
+      <div className="bg-imme-card border border-imme-border rounded-[16px] p-4 space-y-4">
         {/* Activity Start Date */}
         <div>
-          <label className="flex items-center gap-2 text-[13px] font-medium text-[#94A8AE] mb-1.5">
-            <Calendar className="w-4 h-4 text-[#00E5A0]" />
+          <label className="flex items-center gap-2 text-[13px] font-medium text-imme-text2 mb-1.5">
+            <Calendar className="w-4 h-4 text-imme-accent" />
             {t.timeScreen.activityDate}
           </label>
           <button
             type="button"
             onClick={() => openDatePicker('start')}
-            className="w-full h-[52px] px-4 rounded-[12px] bg-[#091B20] border border-[#254047] hover:border-[#00E5A0]/60 text-[15px] text-[#F5F8FA] flex items-center justify-between transition"
+            className="w-full h-[52px] px-4 rounded-[12px] bg-imme-secondary border border-imme-border hover:border-imme-accent/60 text-[15px] text-imme-text flex items-center justify-between transition"
           >
             <span className="font-medium">{formatReadableDate(date, language)}</span>
-            <Calendar className="w-4 h-4 text-[#00E5A0]" />
+            <Calendar className="w-4 h-4 text-imme-accent" />
           </button>
         </div>
 
         {/* Start and End Times */}
         <div className="grid grid-cols-2 gap-3">
           <div className="min-w-0">
-            <label className="flex items-center gap-1.5 text-[13px] font-medium text-[#94A8AE] mb-1.5">
-              <Clock className="w-4 h-4 text-[#00E5A0]" />
+            <label className="flex items-center gap-1.5 text-[13px] font-medium text-imme-text2 mb-1.5">
+              <Clock className="w-4 h-4 text-imme-accent" />
               {t.timeScreen.startTime}
             </label>
             <button
               type="button"
               onClick={() => openTimePicker('start')}
-              className="w-full h-[52px] px-3.5 rounded-[12px] bg-[#091B20] border border-[#254047] hover:border-[#00E5A0]/60 text-[15px] text-[#F5F8FA] flex items-center justify-between gap-2 transition"
+              className="w-full h-[52px] px-3.5 rounded-[12px] bg-imme-secondary border border-imme-border hover:border-imme-accent/60 text-[15px] text-imme-text flex items-center justify-between gap-2 transition"
             >
               <span className="font-medium tabular-nums">{formatTime12h(startTime)}</span>
-              <Clock className="w-4 h-4 text-[#00E5A0] shrink-0" />
+              <Clock className="w-4 h-4 text-imme-accent shrink-0" />
             </button>
           </div>
           <div className="min-w-0">
-            <label className="flex items-center gap-1.5 text-[13px] font-medium text-[#94A8AE] mb-1.5">
-              <Clock className="w-4 h-4 text-[#00BFA5]" />
+            <label className="flex items-center gap-1.5 text-[13px] font-medium text-imme-text2 mb-1.5">
+              <Clock className="w-4 h-4 text-imme-accent2" />
               {t.timeScreen.endTime}
             </label>
             <button
               type="button"
               onClick={() => openTimePicker('end')}
-              className="w-full h-[52px] px-3.5 rounded-[12px] bg-[#091B20] border border-[#254047] hover:border-[#00E5A0]/60 text-[15px] text-[#F5F8FA] flex items-center justify-between gap-2 transition"
+              className="w-full h-[52px] px-3.5 rounded-[12px] bg-imme-secondary border border-imme-border hover:border-imme-accent/60 text-[15px] text-imme-text flex items-center justify-between gap-2 transition"
             >
               <span className="font-medium tabular-nums">{formatTime12h(endTime)}</span>
-              <Clock className="w-4 h-4 text-[#00BFA5] shrink-0" />
+              <Clock className="w-4 h-4 text-imme-accent2 shrink-0" />
             </button>
           </div>
         </div>
@@ -205,54 +205,54 @@ export const DateTimePicker: React.FC<DateTimePickerProps> = ({
           onClick={() => update({ followingDay: !followingDay })}
           className={`w-full min-h-[52px] px-3.5 py-2.5 rounded-[12px] border flex items-center justify-between gap-3 transition ${
             followingDay
-              ? 'bg-[#19363D] border-[#00E5A0]/60 text-[#F5F8FA]'
-              : 'bg-[#091B20] border-[#254047] text-[#94A8AE]'
+              ? 'bg-imme-elevated border-imme-accent/60 text-imme-text'
+              : 'bg-imme-secondary border-imme-border text-imme-text2'
           }`}
         >
           <span className="flex items-center gap-2.5 min-w-0 text-left">
-            <Moon className="w-4 h-4 text-[#00E5A0] shrink-0" />
+            <Moon className="w-4 h-4 text-imme-accent shrink-0" />
             <span className="text-[13px] font-medium leading-snug">
               {t.timeScreen.overnightToggle}
             </span>
           </span>
           <span
             className={`w-11 h-6 rounded-full p-0.5 transition flex items-center shrink-0 ${
-              followingDay ? 'bg-[#00E5A0] justify-end' : 'bg-[#254047] justify-start'
+              followingDay ? 'bg-imme-accent justify-end' : 'bg-imme-border justify-start'
             }`}
           >
-            <span className="w-5 h-5 rounded-full bg-[#050D12]" />
+            <span className="w-5 h-5 rounded-full bg-imme-bg" />
           </span>
         </button>
 
         {followingDay && (
           <div>
-            <label className="block text-[13px] font-medium text-[#94A8AE] mb-1.5">
+            <label className="block text-[13px] font-medium text-imme-text2 mb-1.5">
               {t.timeScreen.endDate}
             </label>
             <button
               type="button"
               onClick={() => openDatePicker('end')}
-              className="w-full h-[52px] px-4 rounded-[12px] bg-[#091B20] border border-[#254047] hover:border-[#00E5A0]/60 text-[15px] text-[#F5F8FA] flex items-center justify-between transition"
+              className="w-full h-[52px] px-4 rounded-[12px] bg-imme-secondary border border-imme-border hover:border-imme-accent/60 text-[15px] text-imme-text flex items-center justify-between transition"
             >
               <span className="font-medium">{formatReadableDate(endDate, language)}</span>
-              <Calendar className="w-4 h-4 text-[#00BFA5]" />
+              <Calendar className="w-4 h-4 text-imme-accent2" />
             </button>
           </div>
         )}
       </div>
 
       {/* Calculated Duration Highlight */}
-      <div className="bg-gradient-to-br from-[#10252B] to-[#091B20] border border-[#00E5A0]/40 rounded-[16px] p-5 text-center shadow-[0_0_24px_rgba(0,229,160,0.08)]">
-        <p className="text-[12px] uppercase tracking-wider font-medium text-[#94A8AE]">
+      <div className="bg-gradient-to-br from-imme-card to-imme-secondary border border-imme-accent/40 rounded-[16px] p-5 text-center shadow-[0_0_24px_rgb(var(--imme-accent)/0.08)]">
+        <p className="text-[12px] uppercase tracking-wider font-medium text-imme-text2">
           {t.timeScreen.calculatedDuration}
         </p>
-        <p className="text-[30px] font-bold text-[#00E5A0] mt-1 leading-tight">
+        <p className="text-[30px] font-bold text-imme-accent mt-1 leading-tight">
           {durationMinutes > 0
             ? formatDurationLong(durationMinutes, language)
             : t.timeScreen.invalidRange}
         </p>
         {durationMinutes <= 0 && (
-          <p className="text-[12px] text-[#E78F89] mt-1">
+          <p className="text-[12px] text-imme-danger mt-1">
             {t.timeScreen.invalidHint}
           </p>
         )}
@@ -270,11 +270,11 @@ export const DateTimePicker: React.FC<DateTimePickerProps> = ({
       >
         <div className="space-y-4">
           {/* Selected Time Readout & AM/PM */}
-          <div className="bg-[#10252B] border border-[#254047] rounded-[16px] p-4 flex items-center justify-between">
-            <span className="text-[28px] font-bold text-[#00E5A0] tabular-nums">
+          <div className="bg-imme-card border border-imme-border rounded-[16px] p-4 flex items-center justify-between">
+            <span className="text-[28px] font-bold text-imme-accent tabular-nums">
               {formatTime12h(tempTime)}
             </span>
-            <div className="grid grid-cols-2 gap-1.5 bg-[#091B20] p-1 rounded-[12px] border border-[#254047]">
+            <div className="grid grid-cols-2 gap-1.5 bg-imme-secondary p-1 rounded-[12px] border border-imme-border">
               {(['AM', 'PM'] as const).map((p) => {
                 const active = parsedTemp.period === p;
                 return (
@@ -286,8 +286,8 @@ export const DateTimePicker: React.FC<DateTimePickerProps> = ({
                     }
                     className={`px-3.5 py-1.5 rounded-[9px] text-[13px] font-semibold transition ${
                       active
-                        ? 'bg-[#00E5A0] text-[#050D12]'
-                        : 'text-[#94A8AE] hover:text-[#F5F8FA]'
+                        ? 'bg-imme-accent text-imme-on-accent'
+                        : 'text-imme-text2 hover:text-imme-text'
                     }`}
                   >
                     {p}
@@ -299,7 +299,7 @@ export const DateTimePicker: React.FC<DateTimePickerProps> = ({
 
           {/* Hour Grid */}
           <div>
-            <p className="text-[12px] font-medium text-[#94A8AE] mb-2">{t.timeScreen.hour}</p>
+            <p className="text-[12px] font-medium text-imme-text2 mb-2">{t.timeScreen.hour}</p>
             <div className="grid grid-cols-6 gap-1.5">
               {HOURS_12.map((hr) => {
                 const active = parsedTemp.hour12 === hr;
@@ -312,8 +312,8 @@ export const DateTimePicker: React.FC<DateTimePickerProps> = ({
                     }
                     className={`h-10 rounded-[10px] text-[14px] font-semibold border transition ${
                       active
-                        ? 'bg-[#00E5A0] border-[#00E5A0] text-[#050D12]'
-                        : 'bg-[#10252B] border-[#254047] text-[#F5F8FA]'
+                        ? 'bg-imme-accent border-imme-accent text-imme-on-accent'
+                        : 'bg-imme-card border-imme-border text-imme-text'
                     }`}
                   >
                     {hr}
@@ -326,7 +326,7 @@ export const DateTimePicker: React.FC<DateTimePickerProps> = ({
           {/* Minute Grid + Fine +/- 1m controls */}
           <div>
             <div className="flex items-center justify-between mb-2">
-              <p className="text-[12px] font-medium text-[#94A8AE]">{t.timeScreen.minute}</p>
+              <p className="text-[12px] font-medium text-imme-text2">{t.timeScreen.minute}</p>
               <div className="flex items-center gap-1.5">
                 <button
                   type="button"
@@ -339,11 +339,11 @@ export const DateTimePicker: React.FC<DateTimePickerProps> = ({
                       )
                     )
                   }
-                  className="px-2 py-0.5 rounded-[8px] bg-[#10252B] border border-[#254047] text-[11px] text-[#94A8AE]"
+                  className="px-2 py-0.5 rounded-[8px] bg-imme-card border border-imme-border text-[11px] text-imme-text2"
                 >
                   -1m
                 </button>
-                <span className="text-[12px] font-semibold text-[#F5F8FA] tabular-nums w-7 text-center">
+                <span className="text-[12px] font-semibold text-imme-text tabular-nums w-7 text-center">
                   :{String(parsedTemp.minute).padStart(2, '0')}
                 </span>
                 <button
@@ -357,7 +357,7 @@ export const DateTimePicker: React.FC<DateTimePickerProps> = ({
                       )
                     )
                   }
-                  className="px-2 py-0.5 rounded-[8px] bg-[#10252B] border border-[#254047] text-[11px] text-[#94A8AE]"
+                  className="px-2 py-0.5 rounded-[8px] bg-imme-card border border-imme-border text-[11px] text-imme-text2"
                 >
                   +1m
                 </button>
@@ -375,8 +375,8 @@ export const DateTimePicker: React.FC<DateTimePickerProps> = ({
                     }
                     className={`h-10 rounded-[10px] text-[13px] font-semibold border transition tabular-nums ${
                       active
-                        ? 'bg-[#00E5A0] border-[#00E5A0] text-[#050D12]'
-                        : 'bg-[#10252B] border-[#254047] text-[#F5F8FA]'
+                        ? 'bg-imme-accent border-imme-accent text-imme-on-accent'
+                        : 'bg-imme-card border-imme-border text-imme-text'
                     }`}
                   >
                     {String(min).padStart(2, '0')}
@@ -396,7 +396,7 @@ export const DateTimePicker: React.FC<DateTimePickerProps> = ({
               }
               setTimePickerTarget(null);
             }}
-            className="w-full min-h-[50px] rounded-[12px] bg-[#00E5A0] text-[#050D12] font-semibold text-[15px]"
+            className="w-full min-h-[50px] rounded-[12px] bg-imme-accent text-imme-on-accent font-semibold text-[15px]"
           >
             {t.timeScreen.setTime}
           </button>
@@ -430,8 +430,8 @@ export const DateTimePicker: React.FC<DateTimePickerProps> = ({
                   }}
                   className={`py-2.5 rounded-[12px] text-[12px] font-semibold border transition ${
                     date === q.val
-                      ? 'bg-[#00E5A0]/15 border-[#00E5A0] text-[#00E5A0]'
-                      : 'bg-[#10252B] border-[#254047] text-[#F5F8FA]'
+                      ? 'bg-imme-accent/15 border-imme-accent text-imme-accent'
+                      : 'bg-imme-card border-imme-border text-imme-text'
                   }`}
                 >
                   {q.label}
@@ -446,18 +446,18 @@ export const DateTimePicker: React.FC<DateTimePickerProps> = ({
               type="button"
               onClick={() => shiftMonth(-1)}
               aria-label="Previous month"
-              className="w-10 h-10 rounded-[10px] bg-[#10252B] border border-[#254047] flex items-center justify-center text-[#F5F8FA]"
+              className="w-10 h-10 rounded-[10px] bg-imme-card border border-imme-border flex items-center justify-center text-imme-text"
             >
               <ChevronLeft className="w-4 h-4" />
             </button>
-            <span className="text-[15px] font-semibold text-[#F5F8FA]">
+            <span className="text-[15px] font-semibold text-imme-text">
               {monthLabel}
             </span>
             <button
               type="button"
               onClick={() => shiftMonth(1)}
               aria-label="Next month"
-              className="w-10 h-10 rounded-[10px] bg-[#10252B] border border-[#254047] flex items-center justify-center text-[#F5F8FA]"
+              className="w-10 h-10 rounded-[10px] bg-imme-card border border-imme-border flex items-center justify-center text-imme-text"
             >
               <ChevronRight className="w-4 h-4" />
             </button>
@@ -465,7 +465,7 @@ export const DateTimePicker: React.FC<DateTimePickerProps> = ({
 
           {/* Day Grid */}
           <div>
-            <div className="grid grid-cols-7 gap-1 text-center text-[11px] text-[#647C85] mb-1.5">
+            <div className="grid grid-cols-7 gap-1 text-center text-[11px] text-imme-muted mb-1.5">
               {t.timeScreen.weekdaysShort.map((d) => (
                 <span key={d}>{d}</span>
               ))}
@@ -496,10 +496,10 @@ export const DateTimePicker: React.FC<DateTimePickerProps> = ({
                     }}
                     className={`h-10 rounded-[10px] text-[13px] font-medium transition ${
                       disabled
-                        ? 'text-[#647C85]/40 cursor-not-allowed'
+                        ? 'text-imme-muted/40 cursor-not-allowed'
                         : active
-                        ? 'bg-[#00E5A0] text-[#050D12] font-bold'
-                        : 'text-[#F5F8FA] hover:bg-[#10252B]'
+                        ? 'bg-imme-accent text-imme-on-accent font-bold'
+                        : 'text-imme-text hover:bg-imme-card'
                     }`}
                   >
                     {dayNum}

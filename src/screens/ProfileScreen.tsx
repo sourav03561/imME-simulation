@@ -10,6 +10,7 @@ import {
   Shield,
   Smile,
   Globe,
+  Palette,
 } from 'lucide-react';
 import { MobileScreenContainer } from '../components/MobileScreenContainer';
 import { AppHeader } from '../components/AppHeader';
@@ -20,6 +21,8 @@ import { CameraSimulatorModal } from '../components/CameraSimulatorModal';
 import { FaceDisplay } from '../components/FaceDisplay';
 import { SelectSheet } from '../components/SelectSheet';
 import { LanguageSelector } from '../components/LanguageSelector';
+import { ThemeSelector } from '../components/ThemeSelector';
+import { DEFAULT_THEME, getThemeMeta } from '../data/themes';
 import {
   COUNTRY_CODES,
   EMOTION_KEYS,
@@ -32,7 +35,7 @@ import { formatTemplate, useI18n } from '../i18n/I18nContext';
 
 interface ProfileScreenProps {
   profile: UserProfile;
-  initialSection?: 'personal' | 'gender' | 'disability' | 'facebank' | 'language';
+  initialSection?: 'personal' | 'gender' | 'disability' | 'facebank' | 'language' | 'theme';
   onUpdateProfile: (next: UserProfile) => void;
   onNavigate: (screen: ScreenId) => void;
   onSaveAndContinue: () => void;
@@ -51,7 +54,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
 }) => {
   const { t } = useI18n();
   const [expanded, setExpanded] = useState<
-    'personal' | 'gender' | 'disability' | 'facebank' | 'language' | null
+    'personal' | 'gender' | 'disability' | 'facebank' | 'language' | 'theme' | null
   >(initialSection);
   const [cameraOpen, setCameraOpen] = useState(false);
   const [emailError, setEmailError] = useState<string | undefined>();
@@ -74,6 +77,9 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
     );
   const faceBankFilled = EMOTION_KEYS.every((k) => profile.faceBank[k].confirmed);
   const languageFilled = Boolean(profile.language);
+  const activeThemeId = profile.theme ?? DEFAULT_THEME;
+  const activeThemeMeta = getThemeMeta(activeThemeId);
+  const themeFilled = Boolean(profile.theme);
 
   const completedCount = [
     personalFilled,
@@ -81,8 +87,9 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
     disabilityFilled,
     faceBankFilled,
     languageFilled,
+    themeFilled,
   ].filter(Boolean).length;
-  const completionPct = (completedCount / 5) * 100;
+  const completionPct = (completedCount / 6) * 100;
 
   const handleFileUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -124,24 +131,24 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
         />
 
         {/* 1. Personal Information */}
-        <div className="bg-[#10252B] border border-[#254047] rounded-[16px] overflow-hidden">
+        <div className="bg-imme-card border border-imme-border rounded-[16px] overflow-hidden">
           <button
             type="button"
             onClick={() => setExpanded(expanded === 'personal' ? null : 'personal')}
             className="w-full p-4 flex items-center justify-between gap-3 text-left"
           >
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-[12px] bg-[#091B20] border border-[#254047] flex items-center justify-center text-[#00E5A0]">
+              <div className="w-10 h-10 rounded-[12px] bg-imme-secondary border border-imme-border flex items-center justify-center text-imme-accent">
                 <User className="w-5 h-5" />
               </div>
               <div>
                 <div className="flex items-center gap-2">
-                  <h2 className="text-[16px] font-semibold text-[#F5F8FA]">
+                  <h2 className="text-[16px] font-semibold text-imme-text">
                     {t.profile.sec1Title}
                   </h2>
-                  {personalFilled && <CheckCircle2 className="w-4 h-4 text-[#00E5A0]" />}
+                  {personalFilled && <CheckCircle2 className="w-4 h-4 text-imme-accent" />}
                 </div>
-                <p className="text-[12px] text-[#94A8AE]">
+                <p className="text-[12px] text-imme-text2">
                   {profile.firstName
                     ? `${profile.firstName} ${profile.lastName}`
                     : t.profile.sec1EmptySub}
@@ -149,14 +156,14 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
               </div>
             </div>
             <ChevronDown
-              className={`w-5 h-5 text-[#94A8AE] transition-transform ${
+              className={`w-5 h-5 text-imme-text2 transition-transform ${
                 expanded === 'personal' ? 'rotate-180' : ''
               }`}
             />
           </button>
 
           {expanded === 'personal' && (
-            <div className="px-4 pb-4 pt-2 border-t border-[#254047]/70 space-y-4">
+            <div className="px-4 pb-4 pt-2 border-t border-imme-border/70 space-y-4">
               {/* Profile photo upload or simulated camera */}
               <div className="flex items-center gap-4">
                 <ProfileAvatar
@@ -177,17 +184,17 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                     <button
                       type="button"
                       onClick={() => fileInputRef.current?.click()}
-                      className="flex-1 min-h-[42px] px-3 rounded-[12px] bg-[#091B20] border border-[#254047] text-[12px] font-medium text-[#F5F8FA] flex items-center justify-center gap-1.5 hover:border-[#00E5A0]"
+                      className="flex-1 min-h-[42px] px-3 rounded-[12px] bg-imme-secondary border border-imme-border text-[12px] font-medium text-imme-text flex items-center justify-center gap-1.5 hover:border-imme-accent"
                     >
-                      <Upload className="w-3.5 h-3.5 text-[#00E5A0]" />
+                      <Upload className="w-3.5 h-3.5 text-imme-accent" />
                       {t.profile.upload}
                     </button>
                     <button
                       type="button"
                       onClick={() => setCameraOpen(true)}
-                      className="flex-1 min-h-[42px] px-3 rounded-[12px] bg-[#091B20] border border-[#254047] text-[12px] font-medium text-[#F5F8FA] flex items-center justify-center gap-1.5 hover:border-[#00E5A0]"
+                      className="flex-1 min-h-[42px] px-3 rounded-[12px] bg-imme-secondary border border-imme-border text-[12px] font-medium text-imme-text flex items-center justify-center gap-1.5 hover:border-imme-accent"
                     >
-                      <Camera className="w-3.5 h-3.5 text-[#00E5A0]" />
+                      <Camera className="w-3.5 h-3.5 text-imme-accent" />
                       {t.profile.camera}
                     </button>
                   </div>
@@ -195,7 +202,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                     <button
                       type="button"
                       onClick={() => onUpdateProfile({ ...profile, photoDataUrl: null })}
-                      className="text-[11px] text-[#E78F89]"
+                      className="text-[11px] text-imme-danger"
                     >
                       {t.profile.removePhoto}
                     </button>
@@ -236,14 +243,14 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
 
               <div className="grid grid-cols-5 gap-2.5">
                 <div className="col-span-2 min-w-0">
-                  <label className="block text-[13px] font-medium text-[#94A8AE] mb-1.5">
+                  <label className="block text-[13px] font-medium text-imme-text2 mb-1.5">
                     {t.profile.country}
                   </label>
                   <SelectSheet
                     ariaLabel={t.profile.country}
                     title={t.profile.selectCountryCode}
                     heightClass="h-[56px]"
-                    bgClass="bg-[#091B20]"
+                    bgClass="bg-imme-secondary"
                     value={profile.countryCode}
                     onChange={(code) =>
                       onUpdateProfile({ ...profile, countryCode: code })
@@ -278,9 +285,9 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                     }
                   />
                 </div>
-                <div className="h-[56px] rounded-[12px] bg-[#091B20] border border-[#254047] px-3 flex flex-col justify-center">
-                  <span className="text-[11px] text-[#94A8AE]">{t.profile.age}</span>
-                  <span className="text-[18px] font-bold text-[#00E5A0] leading-tight">
+                <div className="h-[56px] rounded-[12px] bg-imme-secondary border border-imme-border px-3 flex flex-col justify-center">
+                  <span className="text-[11px] text-imme-text2">{t.profile.age}</span>
+                  <span className="text-[18px] font-bold text-imme-accent leading-tight">
                     {age !== null ? `${age} ${t.profile.yrs}` : '—'}
                   </span>
                 </div>
@@ -290,24 +297,24 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
         </div>
 
         {/* 2. My Gender Spectrum */}
-        <div className="bg-[#10252B] border border-[#254047] rounded-[16px] overflow-hidden">
+        <div className="bg-imme-card border border-imme-border rounded-[16px] overflow-hidden">
           <button
             type="button"
             onClick={() => setExpanded(expanded === 'gender' ? null : 'gender')}
             className="w-full p-4 flex items-center justify-between gap-3 text-left"
           >
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-[12px] bg-[#091B20] border border-[#254047] flex items-center justify-center text-[#D783A0]">
+              <div className="w-10 h-10 rounded-[12px] bg-imme-secondary border border-imme-border flex items-center justify-center text-[#D783A0]">
                 <Sliders className="w-5 h-5" />
               </div>
               <div>
                 <div className="flex items-center gap-2">
-                  <h2 className="text-[16px] font-semibold text-[#F5F8FA]">
+                  <h2 className="text-[16px] font-semibold text-imme-text">
                     {t.profile.sec2Title}
                   </h2>
-                  {genderFilled && <CheckCircle2 className="w-4 h-4 text-[#00E5A0]" />}
+                  {genderFilled && <CheckCircle2 className="w-4 h-4 text-imme-accent" />}
                 </div>
-                <p className="text-[12px] text-[#94A8AE]">
+                <p className="text-[12px] text-imme-text2">
                   {profile.gender.confirmed
                     ? `${
                         profile.gender.confirmedIdentity === 'another-identity' &&
@@ -330,21 +337,21 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
               </div>
             </div>
             <ChevronDown
-              className={`w-5 h-5 text-[#94A8AE] transition-transform ${
+              className={`w-5 h-5 text-imme-text2 transition-transform ${
                 expanded === 'gender' ? 'rotate-180' : ''
               }`}
             />
           </button>
 
           {expanded === 'gender' && (
-            <div className="px-4 pb-4 pt-2 border-t border-[#254047]/70 space-y-3">
-              <p className="text-[13px] text-[#94A8AE]">
+            <div className="px-4 pb-4 pt-2 border-t border-imme-border/70 space-y-3">
+              <p className="text-[13px] text-imme-text2">
                 {t.profile.sec2Desc}
               </p>
               <button
                 type="button"
                 onClick={() => onNavigate('gender')}
-                className="w-full min-h-[46px] px-4 rounded-[12px] bg-[#19363D] border border-[#00E5A0]/40 text-[#00E5A0] text-[14px] font-semibold flex items-center justify-between"
+                className="w-full min-h-[46px] px-4 rounded-[12px] bg-imme-elevated border border-imme-accent/40 text-imme-accent text-[14px] font-semibold flex items-center justify-between"
               >
                 <span>{t.profile.openGender}</span>
                 <ChevronRight className="w-4 h-4" />
@@ -354,44 +361,44 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
         </div>
 
         {/* 3. My Disability Profile */}
-        <div className="bg-[#10252B] border border-[#254047] rounded-[16px] overflow-hidden">
+        <div className="bg-imme-card border border-imme-border rounded-[16px] overflow-hidden">
           <button
             type="button"
             onClick={() => setExpanded(expanded === 'disability' ? null : 'disability')}
             className="w-full p-4 flex items-center justify-between gap-3 text-left"
           >
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-[12px] bg-[#091B20] border border-[#254047] flex items-center justify-center text-[#B6A0E5]">
+              <div className="w-10 h-10 rounded-[12px] bg-imme-secondary border border-imme-border flex items-center justify-center text-[#B6A0E5]">
                 <Shield className="w-5 h-5" />
               </div>
               <div>
                 <div className="flex items-center gap-2">
-                  <h2 className="text-[16px] font-semibold text-[#F5F8FA]">
+                  <h2 className="text-[16px] font-semibold text-imme-text">
                     {t.profile.sec3Title}
                   </h2>
-                  {disabilityFilled && <CheckCircle2 className="w-4 h-4 text-[#00E5A0]" />}
+                  {disabilityFilled && <CheckCircle2 className="w-4 h-4 text-imme-accent" />}
                 </div>
-                <p className="text-[12px] text-[#94A8AE]">
+                <p className="text-[12px] text-imme-text2">
                   {t.profile.sec3Sub}
                 </p>
               </div>
             </div>
             <ChevronDown
-              className={`w-5 h-5 text-[#94A8AE] transition-transform ${
+              className={`w-5 h-5 text-imme-text2 transition-transform ${
                 expanded === 'disability' ? 'rotate-180' : ''
               }`}
             />
           </button>
 
           {expanded === 'disability' && (
-            <div className="px-4 pb-4 pt-2 border-t border-[#254047]/70 space-y-3">
-              <p className="text-[13px] text-[#94A8AE]">
+            <div className="px-4 pb-4 pt-2 border-t border-imme-border/70 space-y-3">
+              <p className="text-[13px] text-imme-text2">
                 {t.profile.sec3Desc}
               </p>
               <button
                 type="button"
                 onClick={() => onNavigate('disability')}
-                className="w-full min-h-[46px] px-4 rounded-[12px] bg-[#19363D] border border-[#00E5A0]/40 text-[#00E5A0] text-[14px] font-semibold flex items-center justify-between"
+                className="w-full min-h-[46px] px-4 rounded-[12px] bg-imme-elevated border border-imme-accent/40 text-imme-accent text-[14px] font-semibold flex items-center justify-between"
               >
                 <span>{t.profile.openDisability}</span>
                 <ChevronRight className="w-4 h-4" />
@@ -401,37 +408,37 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
         </div>
 
         {/* 4. My Initial Face Bank */}
-        <div className="bg-[#10252B] border border-[#254047] rounded-[16px] overflow-hidden">
+        <div className="bg-imme-card border border-imme-border rounded-[16px] overflow-hidden">
           <button
             type="button"
             onClick={() => setExpanded(expanded === 'facebank' ? null : 'facebank')}
             className="w-full p-4 flex items-center justify-between gap-3 text-left"
           >
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-[12px] bg-[#091B20] border border-[#254047] flex items-center justify-center text-[#F0C85D]">
+              <div className="w-10 h-10 rounded-[12px] bg-imme-secondary border border-imme-border flex items-center justify-center text-[#F0C85D]">
                 <Smile className="w-5 h-5" />
               </div>
               <div>
                 <div className="flex items-center gap-2">
-                  <h2 className="text-[16px] font-semibold text-[#F5F8FA]">
+                  <h2 className="text-[16px] font-semibold text-imme-text">
                     {t.profile.sec4Title}
                   </h2>
-                  {faceBankFilled && <CheckCircle2 className="w-4 h-4 text-[#00E5A0]" />}
+                  {faceBankFilled && <CheckCircle2 className="w-4 h-4 text-imme-accent" />}
                 </div>
-                <p className="text-[12px] text-[#94A8AE]">
+                <p className="text-[12px] text-imme-text2">
                   {t.profile.sec4Sub}
                 </p>
               </div>
             </div>
             <ChevronDown
-              className={`w-5 h-5 text-[#94A8AE] transition-transform ${
+              className={`w-5 h-5 text-imme-text2 transition-transform ${
                 expanded === 'facebank' ? 'rotate-180' : ''
               }`}
             />
           </button>
 
           {expanded === 'facebank' && (
-            <div className="px-4 pb-4 pt-2 border-t border-[#254047]/70 space-y-3">
+            <div className="px-4 pb-4 pt-2 border-t border-imme-border/70 space-y-3">
               <div className="flex items-center justify-around py-1">
                 {EMOTION_KEYS.map((emo) => (
                   <FaceDisplay
@@ -446,7 +453,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
               <button
                 type="button"
                 onClick={() => onNavigate('facebank')}
-                className="w-full min-h-[46px] px-4 rounded-[12px] bg-[#19363D] border border-[#00E5A0]/40 text-[#00E5A0] text-[14px] font-semibold flex items-center justify-between"
+                className="w-full min-h-[46px] px-4 rounded-[12px] bg-imme-elevated border border-imme-accent/40 text-imme-accent text-[14px] font-semibold flex items-center justify-between"
               >
                 <span>{t.profile.openFaceBank}</span>
                 <ChevronRight className="w-4 h-4" />
@@ -456,24 +463,24 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
         </div>
 
         {/* 5. Language */}
-        <div className="bg-[#10252B] border border-[#254047] rounded-[16px] overflow-hidden">
+        <div className="bg-imme-card border border-imme-border rounded-[16px] overflow-hidden">
           <button
             type="button"
             onClick={() => setExpanded(expanded === 'language' ? null : 'language')}
             className="w-full p-4 flex items-center justify-between gap-3 text-left"
           >
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-[12px] bg-[#091B20] border border-[#254047] flex items-center justify-center text-[#80B9E9]">
+              <div className="w-10 h-10 rounded-[12px] bg-imme-secondary border border-imme-border flex items-center justify-center text-[#80B9E9]">
                 <Globe className="w-5 h-5" />
               </div>
               <div>
                 <div className="flex items-center gap-2">
-                  <h2 className="text-[16px] font-semibold text-[#F5F8FA]">
+                  <h2 className="text-[16px] font-semibold text-imme-text">
                     {t.profile.sec5Title}
                   </h2>
-                  {languageFilled && <CheckCircle2 className="w-4 h-4 text-[#00E5A0]" />}
+                  {languageFilled && <CheckCircle2 className="w-4 h-4 text-imme-accent" />}
                 </div>
-                <p className="text-[12px] text-[#94A8AE]">
+                <p className="text-[12px] text-imme-text2">
                   {profile.language
                     ? formatTemplate(t.profile.sec5Selected, {
                         lang: t.common.languageNames[profile.language],
@@ -483,15 +490,15 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
               </div>
             </div>
             <ChevronDown
-              className={`w-5 h-5 text-[#94A8AE] transition-transform ${
+              className={`w-5 h-5 text-imme-text2 transition-transform ${
                 expanded === 'language' ? 'rotate-180' : ''
               }`}
             />
           </button>
 
           {expanded === 'language' && (
-            <div className="px-4 pb-4 pt-2 border-t border-[#254047]/70 space-y-2.5">
-              <p className="text-[13px] text-[#94A8AE]">
+            <div className="px-4 pb-4 pt-2 border-t border-imme-border/70 space-y-2.5">
+              <p className="text-[13px] text-imme-text2">
                 {t.profile.sec5Prompt}
               </p>
               <LanguageSelector
@@ -502,19 +509,65 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
           )}
         </div>
 
+        {/* 6. App Theme */}
+        <div className="bg-imme-card border border-imme-border rounded-[16px] overflow-hidden">
+          <button
+            type="button"
+            onClick={() => setExpanded(expanded === 'theme' ? null : 'theme')}
+            className="w-full p-4 flex items-center justify-between gap-3 text-left"
+          >
+            <div className="flex items-center gap-3 min-w-0">
+              <div className="w-10 h-10 rounded-[12px] bg-imme-secondary border border-imme-border flex items-center justify-center text-imme-accent shrink-0">
+                <Palette className="w-5 h-5" />
+              </div>
+              <div className="min-w-0">
+                <div className="flex items-center gap-2">
+                  <h2 className="text-[16px] font-semibold text-imme-text truncate">
+                    {t.profile.sec6Title}
+                  </h2>
+                  {themeFilled && <CheckCircle2 className="w-4 h-4 text-imme-accent shrink-0" />}
+                </div>
+                <p className="text-[12px] text-imme-text2 truncate">
+                  {formatTemplate(t.profile.sec6Selected, {
+                    theme: t.common.themes[activeThemeId].name,
+                    mode: t.common.themeMode[activeThemeMeta.mode],
+                  })}
+                </p>
+              </div>
+            </div>
+            <ChevronDown
+              className={`w-5 h-5 text-imme-text2 shrink-0 transition-transform ${
+                expanded === 'theme' ? 'rotate-180' : ''
+              }`}
+            />
+          </button>
+
+          {expanded === 'theme' && (
+            <div className="px-4 pb-4 pt-2 border-t border-imme-border/70 space-y-3">
+              <p className="text-[13px] text-imme-text2">
+                {t.profile.sec6Prompt}
+              </p>
+              <ThemeSelector
+                value={activeThemeId}
+                onChange={(themeId) => onUpdateProfile({ ...profile, theme: themeId })}
+              />
+            </div>
+          )}
+        </div>
+
         {/* Actions */}
         <div className="pt-2 space-y-3 pb-4">
           <button
             type="button"
             onClick={handleSave}
-            className="w-full min-h-[52px] rounded-[12px] bg-[#00E5A0] text-[#050D12] font-semibold text-[15px] shadow-[0_0_18px_rgba(0,229,160,0.25)] active:scale-[0.98] transition"
+            className="w-full min-h-[52px] rounded-[12px] bg-imme-accent text-imme-on-accent font-semibold text-[15px] shadow-[0_0_18px_rgb(var(--imme-accent)/0.25)] active:scale-[0.98] transition"
           >
             {t.profile.saveProfile}
           </button>
           <button
             type="button"
             onClick={onCompleteLater}
-            className="w-full min-h-[48px] rounded-[12px] bg-[#10252B] border border-[#254047] text-[#94A8AE] font-medium text-[14px] hover:text-[#F5F8FA] transition"
+            className="w-full min-h-[48px] rounded-[12px] bg-imme-card border border-imme-border text-imme-text2 font-medium text-[14px] hover:text-imme-text transition"
           >
             {t.profile.saveLater}
           </button>

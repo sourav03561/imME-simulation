@@ -55,14 +55,14 @@ export const ImmeLogo: React.FC<ImmeLogoProps> = ({
               cy="60"
               r="42"
               fill="none"
-              stroke="#00BFA5"
+              stroke="rgb(var(--imme-accent2))"
               strokeOpacity="0.3"
               strokeWidth="1"
             />
             <defs>
               <linearGradient id="immeRingGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stopColor="#00E5A0" />
-                <stop offset="100%" stopColor="#00BFA5" stopOpacity="0.1" />
+                <stop offset="0%" stopColor="rgb(var(--imme-accent))" />
+                <stop offset="100%" stopColor="rgb(var(--imme-accent2))" stopOpacity="0.1" />
               </linearGradient>
             </defs>
           </svg>
@@ -70,26 +70,26 @@ export const ImmeLogo: React.FC<ImmeLogoProps> = ({
 
         <div
           className={`relative z-10 inline-flex items-baseline font-bold tracking-tight leading-none ${fontSize} ${
-            glow ? 'drop-shadow-[0_0_18px_rgba(0,229,160,0.45)]' : ''
+            glow ? 'drop-shadow-[0_0_18px_rgb(var(--imme-accent)/0.45)]' : ''
           }`}
         >
           {/* Dotless lowercase i with luminous emerald green dot */}
-          <span className="relative inline-flex flex-col items-center text-[#F5F8FA]">
+          <span className="relative inline-flex flex-col items-center text-imme-text">
             <span
-              className={`absolute rounded-full bg-[#00E5A0] shadow-[0_0_10px_#00E5A0] ${dotSize}`}
+              className={`absolute rounded-full bg-imme-accent shadow-[0_0_10px_rgb(var(--imme-accent))] ${dotSize}`}
               aria-hidden="true"
             />
             <span>ı</span>
           </span>
-          <span className="text-[#F5F8FA]">m</span>
-          <span className="text-[#00E5A0]">ME</span>
+          <span className="text-imme-text">m</span>
+          <span className="text-imme-accent">ME</span>
         </div>
       </div>
 
       {showTagline && (
-        <p className="mt-2.5 text-[12px] font-medium tracking-[0.12em] uppercase text-[#94A8AE] text-center">
-          {t.brand.taglineRecognize} <span className="text-[#00E5A0]">→</span>{' '}
-          {t.brand.taglineAddress} <span className="text-[#00E5A0]">→</span>{' '}
+        <p className="mt-2.5 text-[12px] font-medium tracking-[0.12em] uppercase text-imme-text2 text-center">
+          {t.brand.taglineRecognize} <span className="text-imme-accent">→</span>{' '}
+          {t.brand.taglineAddress} <span className="text-imme-accent">→</span>{' '}
           {t.brand.taglineMaintain}
         </p>
       )}

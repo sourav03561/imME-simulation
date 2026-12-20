@@ -78,6 +78,13 @@ export interface FaceBankEntry {
 }
 
 export type LanguageOption = 'english' | 'french' | 'spanish';
+export type ThemeOption =
+  | 'emerald'
+  | 'midnight'
+  | 'obsidian'
+  | 'ocean'
+  | 'daylight'
+  | 'sand';
 
 export interface UserProfile {
   id: string;
@@ -90,6 +97,7 @@ export interface UserProfile {
   dateOfBirth: string;
   photoDataUrl: string | null;
   language?: LanguageOption | null;
+  theme?: ThemeOption | null;
   gender: GenderProfile;
   disability: DisabilityProfile;
   faceBank: Record<EmotionKey, FaceBankEntry>;

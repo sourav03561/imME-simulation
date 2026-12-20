@@ -53,7 +53,7 @@ export const LineChart: React.FC<LineChartProps> = ({
 
   if (series.length === 0) {
     return (
-      <p className="text-[13px] text-[#647C85] py-6 text-center">
+      <p className="text-[13px] text-imme-muted py-6 text-center">
         {emptyMessage ?? t.intelligence.noEmotionRatings}
       </p>
     );
@@ -72,7 +72,7 @@ export const LineChart: React.FC<LineChartProps> = ({
                 y1={y}
                 x2={width - padRight}
                 y2={y}
-                stroke="#254047"
+                stroke="rgb(var(--imme-border))"
                 strokeWidth="0.8"
                 strokeDasharray={tick === 0 ? undefined : '3 3'}
               />
@@ -80,7 +80,7 @@ export const LineChart: React.FC<LineChartProps> = ({
                 x={padLeft - 6}
                 y={y + 3.5}
                 textAnchor="end"
-                fill="#647C85"
+                fill="rgb(var(--imme-muted))"
                 className="text-[10px]"
               >
                 {tick}
@@ -123,7 +123,7 @@ export const LineChart: React.FC<LineChartProps> = ({
                   cy={getY(p.yVal)}
                   r="3.5"
                   fill={line.color}
-                  stroke="#050D12"
+                  stroke="rgb(var(--imme-bg))"
                   strokeWidth="1.2"
                 />
               ))}
@@ -138,7 +138,7 @@ export const LineChart: React.FC<LineChartProps> = ({
               x={getX(0, series.length)}
               y={height - 4}
               textAnchor="start"
-              fill="#647C85"
+              fill="rgb(var(--imme-muted))"
               className="text-[9px]"
             >
               {series[0].date}
@@ -148,7 +148,7 @@ export const LineChart: React.FC<LineChartProps> = ({
                 x={getX(series.length - 1, series.length)}
                 y={height - 4}
                 textAnchor="end"
-                fill="#647C85"
+                fill="rgb(var(--imme-muted))"
                 className="text-[9px]"
               >
                 {series[series.length - 1].date}
@@ -166,7 +166,7 @@ export const LineChart: React.FC<LineChartProps> = ({
               className="w-2.5 h-2.5 rounded-full"
               style={{ backgroundColor: line.color }}
             />
-            <span className="text-[#94A8AE]">{line.label}</span>
+            <span className="text-imme-text2">{line.label}</span>
           </div>
         ))}
       </div>

@@ -28,8 +28,8 @@ export const ExpandableCmsGroup: React.FC<ExpandableCmsGroupProps> = ({
 
   return (
     <div
-      className={`bg-[#10252B] border rounded-[16px] overflow-hidden transition ${
-        completed ? 'border-[#00E5A0]/50' : 'border-[#254047]'
+      className={`bg-imme-card border rounded-[16px] overflow-hidden transition ${
+        completed ? 'border-imme-accent/50' : 'border-imme-border'
       }`}
     >
       <button
@@ -38,40 +38,40 @@ export const ExpandableCmsGroup: React.FC<ExpandableCmsGroupProps> = ({
         className="w-full p-4 flex items-center justify-between gap-3 text-left"
       >
         <div className="flex items-center gap-3 min-w-0">
-          <div className="w-11 h-11 rounded-[12px] bg-[#091B20] border border-[#254047] flex items-center justify-center text-[#00E5A0] shrink-0">
+          <div className="w-11 h-11 rounded-[12px] bg-imme-secondary border border-imme-border flex items-center justify-center text-imme-accent shrink-0">
             {icon}
           </div>
           <div className="min-w-0">
             <div className="flex items-center gap-2">
-              <span className="text-[11px] font-bold uppercase tracking-wider text-[#00E5A0]">
+              <span className="text-[11px] font-bold uppercase tracking-wider text-imme-accent">
                 {code}
               </span>
               {completed ? (
-                <CheckCircle2 className="w-4 h-4 text-[#00E5A0]" />
+                <CheckCircle2 className="w-4 h-4 text-imme-accent" />
               ) : (
-                <Circle className="w-4 h-4 text-[#647C85]" />
+                <Circle className="w-4 h-4 text-imme-muted" />
               )}
             </div>
-            <h3 className="text-[16px] font-semibold text-[#F5F8FA] truncate">{title}</h3>
+            <h3 className="text-[16px] font-semibold text-imme-text truncate">{title}</h3>
             {summaryText && (
-              <p className="text-[12px] text-[#94A8AE] truncate mt-0.5">{summaryText}</p>
+              <p className="text-[12px] text-imme-text2 truncate mt-0.5">{summaryText}</p>
             )}
           </div>
         </div>
         <ChevronDown
-          className={`w-5 h-5 text-[#94A8AE] shrink-0 transition-transform ${
+          className={`w-5 h-5 text-imme-text2 shrink-0 transition-transform ${
             expanded ? 'rotate-180' : ''
           }`}
         />
       </button>
 
       {expanded && (
-        <div className="px-4 pb-4 pt-1 border-t border-[#254047]/60">
+        <div className="px-4 pb-4 pt-1 border-t border-imme-border/60">
           <div className="flex flex-wrap gap-1.5 my-3">
             {elements.map((el) => (
               <span
                 key={el}
-                className="px-2.5 py-1 rounded-[10px] bg-[#091B20] border border-[#254047] text-[12px] text-[#F5F8FA]"
+                className="px-2.5 py-1 rounded-[10px] bg-imme-secondary border border-imme-border text-[12px] text-imme-text"
               >
                 {el}
               </span>
@@ -80,7 +80,7 @@ export const ExpandableCmsGroup: React.FC<ExpandableCmsGroupProps> = ({
           <button
             type="button"
             onClick={onOpenEditor}
-            className="w-full min-h-[44px] rounded-[12px] bg-[#19363D] border border-[#00E5A0]/40 text-[14px] font-semibold text-[#00E5A0] hover:bg-[#00E5A0] hover:text-[#050D12] transition"
+            className="w-full min-h-[44px] rounded-[12px] bg-imme-elevated border border-imme-accent/40 text-[14px] font-semibold text-imme-accent hover:bg-imme-accent hover:text-imme-on-accent transition"
           >
             {completed
               ? formatTemplate(t.elements.editCode, { code })

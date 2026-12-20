@@ -78,9 +78,9 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({
             <button
               type="button"
               onClick={onChangeLanguage}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#10252B] border border-[#254047] text-[12px] font-medium text-[#94A8AE] hover:text-[#F5F8FA] hover:border-[#00E5A0]/50 transition"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-imme-card border border-imme-border text-[12px] font-medium text-imme-text2 hover:text-imme-text hover:border-imme-accent/50 transition"
             >
-              <Globe className="w-3.5 h-3.5 text-[#00E5A0]" />
+              <Globe className="w-3.5 h-3.5 text-imme-accent" />
               <span>
                 {selectedLanguage
                   ? t.common.languageNames[selectedLanguage]
@@ -97,22 +97,22 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({
             className="absolute -top-6 w-56 h-56 rounded-full pointer-events-none"
             style={{
               background:
-                'radial-gradient(circle, rgba(0,229,160,0.12) 0%, rgba(5,13,18,0) 70%)',
+                'radial-gradient(circle, rgb(var(--imme-accent) / 0.12) 0%, rgb(var(--imme-bg) / 0) 70%)',
             }}
           />
 
           <ImmeLogo size="xl" glow showTagline withCycleRing />
 
-          <h1 className="text-[28px] font-bold text-[#F5F8FA] mt-7 leading-tight tracking-tight">
+          <h1 className="text-[28px] font-bold text-imme-text mt-7 leading-tight tracking-tight">
             {t.welcome.title}
           </h1>
-          <p className="text-[14px] text-[#94A8AE] mt-1.5">
+          <p className="text-[14px] text-imme-text2 mt-1.5">
             {t.brand.philosophy}
           </p>
         </div>
 
         {/* Auth Form Card */}
-        <div className="my-6 bg-[#091B20]/90 border border-[#254047] rounded-[22px] p-5 shadow-[0_16px_48px_rgba(0,0,0,0.45)]">
+        <div className="my-6 bg-imme-secondary/90 border border-imme-border rounded-[22px] p-5 shadow-[0_16px_48px_rgb(var(--imme-shadow-tint)/0.45)]">
           <form
             onSubmit={(e) => {
               e.preventDefault();
@@ -126,7 +126,7 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({
               autoComplete="email"
               placeholder={t.welcome.emailPlaceholder}
               value={email}
-              className="bg-[#050D12]/80"
+              className="bg-imme-bg/80"
               leftSlot={<Mail className="w-[18px] h-[18px]" />}
               onChange={(e) => {
                 setEmail(e.target.value);
@@ -141,7 +141,7 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({
               autoComplete="current-password"
               placeholder={t.welcome.passwordPlaceholder}
               value={password}
-              className="bg-[#050D12]/80"
+              className="bg-imme-bg/80"
               leftSlot={<Lock className="w-[18px] h-[18px]" />}
               onChange={(e) => {
                 setPassword(e.target.value);
@@ -153,7 +153,7 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
                   aria-label={showPassword ? t.welcome.hidePassword : t.welcome.showPassword}
-                  className="w-10 h-10 rounded-[10px] flex items-center justify-center text-[#94A8AE] hover:text-[#F5F8FA]"
+                  className="w-10 h-10 rounded-[10px] flex items-center justify-center text-imme-text2 hover:text-imme-text"
                 >
                   {showPassword ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
                 </button>
@@ -168,14 +168,14 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({
                   setForgotSent(false);
                   setForgotOpen(true);
                 }}
-                className="text-[13px] font-medium text-[#00BFA5] hover:text-[#00E5A0] py-1"
+                className="text-[13px] font-medium text-imme-accent2 hover:text-imme-accent py-1"
               >
                 {t.welcome.forgotPassword}
               </button>
             </div>
 
             {errors.form && (
-              <div className="p-3 rounded-[12px] bg-[#E78F89]/10 border border-[#E78F89]/40 text-[12px] text-[#E78F89]">
+              <div className="p-3 rounded-[12px] bg-imme-danger/10 border border-imme-danger/40 text-[12px] text-imme-danger">
                 {errors.form}
               </div>
             )}
@@ -185,7 +185,7 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({
                 type="button"
                 disabled={loadingMode !== null}
                 onClick={handleCreate}
-                className="w-full min-h-[52px] rounded-[12px] bg-[#00E5A0] text-[#050D12] font-semibold text-[15px] shadow-[0_0_24px_rgba(0,229,160,0.28)] active:scale-[0.98] transition disabled:opacity-60"
+                className="w-full min-h-[52px] rounded-[12px] bg-imme-accent text-imme-on-accent font-semibold text-[15px] shadow-[0_0_24px_rgb(var(--imme-accent)/0.28)] active:scale-[0.98] transition disabled:opacity-60"
               >
                 {loadingMode === 'create'
                   ? t.welcome.initializingProfile
@@ -195,7 +195,7 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({
               <button
                 type="submit"
                 disabled={loadingMode !== null}
-                className="w-full min-h-[52px] rounded-[12px] bg-[#10252B] border border-[#254047] text-[#F5F8FA] font-semibold text-[15px] hover:bg-[#19363D] active:scale-[0.98] transition disabled:opacity-60"
+                className="w-full min-h-[52px] rounded-[12px] bg-imme-card border border-imme-border text-imme-text font-semibold text-[15px] hover:bg-imme-elevated active:scale-[0.98] transition disabled:opacity-60"
               >
                 {loadingMode === 'signin' ? t.welcome.signingIn : t.welcome.signIn}
               </button>
@@ -205,8 +205,8 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({
 
         {/* Bottom Footer */}
         <div className="flex flex-col items-center gap-1.5 pt-2">
-          <div className="w-10 h-[1px] bg-[#254047]" />
-          <p className="text-[11px] font-medium tracking-[0.14em] uppercase text-[#647C85]">
+          <div className="w-10 h-[1px] bg-imme-border" />
+          <p className="text-[11px] font-medium tracking-[0.14em] uppercase text-imme-muted">
             {t.brand.category}
           </p>
         </div>
@@ -220,27 +220,27 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({
       >
         {forgotSent ? (
           <div className="space-y-4 text-center py-2">
-            <p className="text-[14px] text-[#F5F8FA]">
+            <p className="text-[14px] text-imme-text">
               {t.welcome.resetInstructionsSent}{' '}
-              <span className="text-[#00E5A0] font-medium">
+              <span className="text-imme-accent font-medium">
                 {forgotEmail || t.welcome.resetEmailFallback}
               </span>
               .
             </p>
-            <p className="text-[12px] text-[#94A8AE]">
+            <p className="text-[12px] text-imme-text2">
               {t.welcome.resetSimNote}
             </p>
             <button
               type="button"
               onClick={() => setForgotOpen(false)}
-              className="w-full min-h-[48px] rounded-[12px] bg-[#00E5A0] text-[#050D12] font-semibold text-[14px]"
+              className="w-full min-h-[48px] rounded-[12px] bg-imme-accent text-imme-on-accent font-semibold text-[14px]"
             >
               {t.welcome.returnToSignIn}
             </button>
           </div>
         ) : (
           <div className="space-y-4">
-            <p className="text-[13px] text-[#94A8AE]">
+            <p className="text-[13px] text-imme-text2">
               {t.welcome.resetPrompt}
             </p>
             <InputField
@@ -253,7 +253,7 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({
             <button
               type="button"
               onClick={() => setForgotSent(true)}
-              className="w-full min-h-[48px] rounded-[12px] bg-[#00E5A0] text-[#050D12] font-semibold text-[14px]"
+              className="w-full min-h-[48px] rounded-[12px] bg-imme-accent text-imme-on-accent font-semibold text-[14px]"
             >
               {t.welcome.sendResetLink}
             </button>

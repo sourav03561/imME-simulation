@@ -63,9 +63,9 @@ export const Cms3Screen: React.FC<Cms3ScreenProps> = ({
       }
     >
       <div className="pt-5 space-y-4 pb-6">
-        <div className="bg-[#091B20] border border-[#254047] rounded-[14px] px-4 py-3 flex items-center justify-between">
-          <span className="text-[13px] text-[#94A8AE]">{t.cms3.recordedDuration}</span>
-          <span className="text-[16px] font-bold text-[#00E5A0]">
+        <div className="bg-imme-secondary border border-imme-border rounded-[14px] px-4 py-3 flex items-center justify-between">
+          <span className="text-[13px] text-imme-text2">{t.cms3.recordedDuration}</span>
+          <span className="text-[16px] font-bold text-imme-accent">
             {formatDurationLong(durationMinutes, language)}
           </span>
         </div>
@@ -81,7 +81,7 @@ export const Cms3Screen: React.FC<Cms3ScreenProps> = ({
                 type="button"
                 onClick={() => onSelect(cat.key)}
                 className={`w-full p-4 rounded-[16px] border flex items-center justify-between gap-3 text-left transition ${
-                  active ? 'bg-[#19363D]' : 'bg-[#10252B] border-[#254047]'
+                  active ? 'bg-imme-elevated' : 'bg-imme-card border-imme-border'
                 }`}
                 style={
                   active
@@ -104,10 +104,10 @@ export const Cms3Screen: React.FC<Cms3ScreenProps> = ({
                     {cat.icon}
                   </div>
                   <div>
-                    <h3 className="text-[18px] font-semibold text-[#F5F8FA]">
+                    <h3 className="text-[18px] font-semibold text-imme-text">
                       {catCopy.label}
                     </h3>
-                    <p className="text-[12px] text-[#94A8AE] mt-0.5 leading-snug">
+                    <p className="text-[12px] text-imme-text2 mt-0.5 leading-snug">
                       {catCopy.subtitle}
                     </p>
                   </div>
@@ -118,10 +118,10 @@ export const Cms3Screen: React.FC<Cms3ScreenProps> = ({
                   style={
                     active
                       ? { backgroundColor: color, borderColor: color }
-                      : { borderColor: '#647C85' }
+                      : { borderColor: 'rgb(var(--imme-muted))' }
                   }
                 >
-                  {active && <Check className="w-3.5 h-3.5 text-[#050D12] stroke-[3]" />}
+                  {active && <Check className="w-3.5 h-3.5 text-imme-on-accent stroke-[3]" />}
                 </div>
               </button>
             );
@@ -132,7 +132,7 @@ export const Cms3Screen: React.FC<Cms3ScreenProps> = ({
           type="button"
           disabled={!selected}
           onClick={() => selected && onContinue(selected)}
-          className="w-full min-h-[52px] rounded-[12px] bg-[#00E5A0] text-[#050D12] font-semibold text-[15px] flex items-center justify-center gap-2 shadow-[0_0_20px_rgba(0,229,160,0.28)] active:scale-[0.98] transition disabled:opacity-40"
+          className="w-full min-h-[52px] rounded-[12px] bg-imme-accent text-imme-on-accent font-semibold text-[15px] flex items-center justify-center gap-2 shadow-[0_0_20px_rgb(var(--imme-accent)/0.28)] active:scale-[0.98] transition disabled:opacity-40"
         >
           {selected === 'Sleep'
             ? t.cms3.reviewSleep

@@ -107,11 +107,11 @@ export const ActivityDescriptionScreen: React.FC<ActivityDescriptionScreenProps>
           <div className="flex items-center justify-between gap-2">
             <label
               htmlFor="activity-desc-input"
-              className="text-[13px] font-medium text-[#94A8AE]"
+              className="text-[13px] font-medium text-imme-text2"
             >
               {t.activityDesc.descLabel}
             </label>
-            <span className="text-[11px] text-[#00E5A0] flex items-center gap-1 shrink-0">
+            <span className="text-[11px] text-imme-accent flex items-center gap-1 shrink-0">
               <Sparkles className="w-3 h-3" />
               {t.activityDesc.ruleBasedAi}
             </span>
@@ -127,7 +127,7 @@ export const ActivityDescriptionScreen: React.FC<ActivityDescriptionScreenProps>
                 setError(null);
               }}
               placeholder={t.activityDesc.descPlaceholder}
-              className="w-full p-4 pb-14 rounded-[16px] bg-[#091B20] border border-[#254047] text-[15px] text-[#F5F8FA] placeholder:text-[#647C85] focus:outline-none focus:border-[#00E5A0] focus:ring-1 focus:ring-[#00E5A0]/40 resize-none leading-relaxed"
+              className="w-full p-4 pb-14 rounded-[16px] bg-imme-secondary border border-imme-border text-[15px] text-imme-text placeholder:text-imme-muted focus:outline-none focus:border-imme-accent focus:ring-1 focus:ring-imme-accent/40 resize-none leading-relaxed"
             />
             <button
               type="button"
@@ -135,20 +135,20 @@ export const ActivityDescriptionScreen: React.FC<ActivityDescriptionScreenProps>
               aria-label={t.activityDesc.voiceBtn}
               className={`absolute bottom-3 right-3 min-h-[40px] px-3.5 rounded-[12px] flex items-center gap-2 text-[12px] font-semibold border transition ${
                 listening
-                  ? 'bg-[#00E5A0] text-[#050D12] border-[#00E5A0] animate-pulse'
-                  : 'bg-[#10252B] text-[#00E5A0] border-[#254047] hover:border-[#00E5A0]'
+                  ? 'bg-imme-accent text-imme-on-accent border-imme-accent animate-pulse'
+                  : 'bg-imme-card text-imme-accent border-imme-border hover:border-imme-accent'
               }`}
             >
               {listening ? <MicOff className="w-4 h-4" /> : <Mic className="w-4 h-4" />}
               {listening ? t.activityDesc.voiceListening : t.activityDesc.voiceBtn}
             </button>
           </div>
-          {error && <p className="text-[12px] text-[#E78F89]">{error}</p>}
+          {error && <p className="text-[12px] text-imme-danger">{error}</p>}
         </div>
 
         {/* Example activity suggestions */}
         <div>
-          <p className="text-[12px] font-medium text-[#94A8AE] mb-2.5">
+          <p className="text-[12px] font-medium text-imme-text2 mb-2.5">
             {t.activityDesc.examplesTitle}
           </p>
           <div className="flex flex-wrap gap-2">
@@ -161,7 +161,7 @@ export const ActivityDescriptionScreen: React.FC<ActivityDescriptionScreenProps>
                   setDescription(ex.description);
                   setError(null);
                 }}
-                className="px-3 py-2 rounded-[12px] bg-[#10252B] border border-[#254047] text-[12px] text-[#F5F8FA] hover:border-[#00E5A0]/60 text-left transition active:scale-[0.98]"
+                className="px-3 py-2 rounded-[12px] bg-imme-card border border-imme-border text-[12px] text-imme-text hover:border-imme-accent/60 text-left transition active:scale-[0.98]"
               >
                 {ex.description}
               </button>
@@ -169,7 +169,7 @@ export const ActivityDescriptionScreen: React.FC<ActivityDescriptionScreenProps>
           </div>
         </div>
 
-        <div className="p-3.5 rounded-[12px] bg-[#091B20] border border-[#254047] text-[12px] text-[#94A8AE] leading-relaxed">
+        <div className="p-3.5 rounded-[12px] bg-imme-secondary border border-imme-border text-[12px] text-imme-text2 leading-relaxed">
           {t.activityDesc.aiNote}
         </div>
 
@@ -177,7 +177,7 @@ export const ActivityDescriptionScreen: React.FC<ActivityDescriptionScreenProps>
           type="button"
           disabled={interpreting}
           onClick={handleSubmit}
-          className="w-full min-h-[54px] rounded-[12px] bg-[#00E5A0] text-[#050D12] font-semibold text-[15px] flex items-center justify-center gap-2 shadow-[0_0_20px_rgba(0,229,160,0.28)] active:scale-[0.98] transition disabled:opacity-60"
+          className="w-full min-h-[54px] rounded-[12px] bg-imme-accent text-imme-on-accent font-semibold text-[15px] flex items-center justify-center gap-2 shadow-[0_0_20px_rgb(var(--imme-accent)/0.28)] active:scale-[0.98] transition disabled:opacity-60"
         >
           {interpreting ? t.activityDesc.interpreting : t.common.continue}
           {!interpreting && <ArrowRight className="w-4 h-4" />}

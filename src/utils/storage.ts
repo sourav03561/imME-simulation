@@ -1,11 +1,13 @@
-import { ActivityRecord, LanguageOption, UserProfile } from '../types/imme';
+import { ActivityRecord, LanguageOption, ThemeOption, UserProfile } from '../types/imme';
 import { createDemoActivities, createDemoProfile } from '../data/demoData';
+import { DEFAULT_THEME, isThemeOption } from '../data/themes';
 
 const STORAGE_KEYS = {
   PROFILE: 'imme_sim_profile_v1',
   ACTIVITIES: 'imme_sim_activities_v1',
   AUTH_SESSION: 'imme_sim_session_v1',
   LANGUAGE: 'imme_sim_language_v1',
+  THEME: 'imme_sim_theme_v1',
 };
 
 export interface StoredSession {
@@ -80,12 +82,30 @@ export function saveLanguage(language: LanguageOption | null): void {
   }
 }
 
+export function loadTheme(): ThemeOption | null {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEYS.THEME);
+    return isThemeOption(raw) ? raw : null;
+  } catch {
+    return null;
+  }
+}
+
+export function saveTheme(theme: ThemeOption | null): void {
+  if (!theme) {
+    localStorage.removeItem(STORAGE_KEYS.THEME);
+  } else {
+    localStorage.setItem(STORAGE_KEYS.THEME, theme);
+  }
+}
+
 export function resetToDemoData(language: LanguageOption = 'english'): {
   profile: UserProfile;
   activities: ActivityRecord[];
   session: StoredSession;
 } {
-  const profile = { ...createDemoProfile(), language };
+  const currentTheme = loadTheme() ?? loadProfile()?.theme ?? DEFAULT_THEME;
+  const profile = { ...createDemoProfile(), language, theme: currentTheme };
   const activities = createDemoActivities(language);
   const session: StoredSession = {
     signedIn: true,
@@ -96,6 +116,7 @@ export function resetToDemoData(language: LanguageOption = 'english'): {
   saveActivities(activities);
   saveSession(session);
   saveLanguage(language);
+  saveTheme(currentTheme);
   return { profile, activities, session };
 }
 
@@ -104,4 +125,5 @@ export function clearAllSimulationData(): void {
   localStorage.removeItem(STORAGE_KEYS.ACTIVITIES);
   localStorage.removeItem(STORAGE_KEYS.AUTH_SESSION);
   localStorage.removeItem(STORAGE_KEYS.LANGUAGE);
+  localStorage.removeItem(STORAGE_KEYS.THEME);
 }

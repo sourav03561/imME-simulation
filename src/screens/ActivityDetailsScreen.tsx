@@ -46,21 +46,21 @@ export const ActivityDetailsScreen: React.FC<ActivityDetailsScreenProps> = ({
     title,
     children,
   }) => (
-    <div className="bg-[#10252B] border border-[#254047] rounded-[16px] overflow-hidden">
+    <div className="bg-imme-card border border-imme-border rounded-[16px] overflow-hidden">
       <button
         type="button"
         onClick={() => toggle(id)}
         className="w-full p-4 flex items-center justify-between text-left"
       >
-        <span className="text-[15px] font-semibold text-[#F5F8FA]">{title}</span>
+        <span className="text-[15px] font-semibold text-imme-text">{title}</span>
         <ChevronDown
-          className={`w-4 h-4 text-[#94A8AE] transition-transform ${
+          className={`w-4 h-4 text-imme-text2 transition-transform ${
             openSections[id] ? 'rotate-180' : ''
           }`}
         />
       </button>
       {openSections[id] && (
-        <div className="px-4 pb-4 pt-1 border-t border-[#254047]/60 text-[14px] text-[#F5F8FA]">
+        <div className="px-4 pb-4 pt-1 border-t border-imme-border/60 text-[14px] text-imme-text">
           {children}
         </div>
       )}
@@ -79,7 +79,7 @@ export const ActivityDetailsScreen: React.FC<ActivityDetailsScreenProps> = ({
     >
       <div className="pt-4 space-y-3 pb-6">
         {activity.isSleep && (
-          <div className="p-3.5 rounded-[14px] bg-[#9B85CC]/15 border border-[#9B85CC]/45 flex items-center gap-2.5 text-[12px] text-[#F5F8FA]">
+          <div className="p-3.5 rounded-[14px] bg-[#9B85CC]/15 border border-[#9B85CC]/45 flex items-center gap-2.5 text-[12px] text-imme-text">
             <Moon className="w-4 h-4 text-[#9B85CC] shrink-0" />
             <span>
               {t.details.sleepBanner}
@@ -89,13 +89,13 @@ export const ActivityDetailsScreen: React.FC<ActivityDetailsScreenProps> = ({
 
         <Section id="description" title={t.details.secDesc}>
           {activity.name && (
-            <p className="text-[16px] font-semibold text-[#F5F8FA] mb-1">
+            <p className="text-[16px] font-semibold text-imme-text mb-1">
               {activity.name}
             </p>
           )}
-          <p className="leading-relaxed text-[#94A8AE]">{activity.description}</p>
+          <p className="leading-relaxed text-imme-text2">{activity.description}</p>
           {activity.notes && (
-            <p className="text-[12px] text-[#647C85] mt-2">
+            <p className="text-[12px] text-imme-muted mt-2">
               {t.details.notesPrefix} {activity.notes}
             </p>
           )}
@@ -112,7 +112,7 @@ export const ActivityDetailsScreen: React.FC<ActivityDetailsScreenProps> = ({
             <div>
               <p className="font-semibold">{zoneName}</p>
               {activity.aiExplanation && (
-                <p className="text-[12px] text-[#94A8AE] mt-0.5">
+                <p className="text-[12px] text-imme-text2 mt-0.5">
                   {activity.aiExplanation}
                 </p>
               )}
@@ -126,7 +126,7 @@ export const ActivityDetailsScreen: React.FC<ActivityDetailsScreenProps> = ({
             {formatTime12h(activity.endTime)}
             {activity.followingDay ? ` (${formatReadableDate(activity.endDate, language)})` : ''}
           </p>
-          <p className="text-[18px] font-bold text-[#00E5A0] mt-1">
+          <p className="text-[18px] font-bold text-imme-accent mt-1">
             {formatDurationLong(activity.durationMinutes, language)}
           </p>
         </Section>
@@ -139,22 +139,22 @@ export const ActivityDetailsScreen: React.FC<ActivityDetailsScreenProps> = ({
                   {activity.people.map((p) => (
                     <div
                       key={p.id}
-                      className="p-2.5 rounded-[12px] bg-[#091B20] border border-[#254047]"
+                      className="p-2.5 rounded-[12px] bg-imme-secondary border border-imme-border"
                     >
                       <p className="font-semibold">
                         {p.name}{' '}
-                        <span className="text-[12px] text-[#00E5A0] font-normal">
+                        <span className="text-[12px] text-imme-accent font-normal">
                           · {t.people.relationships[p.relationship]}
                         </span>
                       </p>
                       {p.notes && (
-                        <p className="text-[12px] text-[#94A8AE] mt-0.5">{p.notes}</p>
+                        <p className="text-[12px] text-imme-text2 mt-0.5">{p.notes}</p>
                       )}
                     </div>
                   ))}
                 </div>
               ) : (
-                <p className="text-[#94A8AE]">{t.people.alone}</p>
+                <p className="text-imme-text2">{t.people.alone}</p>
               )}
             </Section>
 
@@ -166,7 +166,7 @@ export const ActivityDetailsScreen: React.FC<ActivityDetailsScreenProps> = ({
                   : ''}
               </p>
               {activity.environment.surroundings && (
-                <p className="text-[12px] text-[#94A8AE] mt-1">
+                <p className="text-[12px] text-imme-text2 mt-1">
                   {activity.environment.surroundings}
                 </p>
               )}
@@ -175,31 +175,31 @@ export const ActivityDetailsScreen: React.FC<ActivityDetailsScreenProps> = ({
             <Section id="cms" title={t.details.secCms}>
               <div className="space-y-2 text-[13px]">
                 <p>
-                  <span className="text-[#94A8AE]">{t.review.cms1Label}: </span>
+                  <span className="text-imme-text2">{t.review.cms1Label}: </span>
                   {activity.cms1.length
                     ? activity.cms1.map((k) => t.cms1.items[k].label).join(', ')
                     : '—'}
                 </p>
                 <p>
-                  <span className="text-[#94A8AE]">{t.review.cms2Label}: </span>
+                  <span className="text-imme-text2">{t.review.cms2Label}: </span>
                   {activity.cms2.touched
                     ? `${t.cms2.items.Childlike.label} ${activity.cms2.childlike}% · ${t.cms2.items.Teenlike.label} ${activity.cms2.teenlike}% · ${t.cms2.items.Adultlike.label} ${activity.cms2.adultlike}%`
                     : '—'}
                 </p>
                 <p>
-                  <span className="text-[#94A8AE]">{t.review.cms3Label}: </span>
-                  <span className="text-[#00E5A0] font-semibold">
+                  <span className="text-imme-text2">{t.review.cms3Label}: </span>
+                  <span className="text-imme-accent font-semibold">
                     {activity.cms3 ? t.cms3.items[activity.cms3].label : '—'}
                   </span>
                 </p>
                 <p>
-                  <span className="text-[#94A8AE]">{t.review.cms4Label}: </span>
+                  <span className="text-imme-text2">{t.review.cms4Label}: </span>
                   {!activity.cms4.unanswered && activity.cms4.selected.length
                     ? activity.cms4.selected.map((k) => t.cms4.items[k].label).join(', ')
                     : t.common.unanswered}
                 </p>
                 <p>
-                  <span className="text-[#94A8AE]">{t.review.cms6Label}: </span>
+                  <span className="text-imme-text2">{t.review.cms6Label}: </span>
                   {activity.cms6Spectrum !== null && activity.cms6Spectrum !== undefined
                     ? `mindLESS ${100 - activity.cms6Spectrum}% · MINDfull ${activity.cms6Spectrum}%`
                     : activity.cms6.length
@@ -211,7 +211,7 @@ export const ActivityDetailsScreen: React.FC<ActivityDetailsScreenProps> = ({
                   {EMOTION_KEYS.map((emo) => (
                     <div
                       key={emo}
-                      className="rounded-[10px] bg-[#091B20] border border-[#254047] p-2 flex flex-col items-center"
+                      className="rounded-[10px] bg-imme-secondary border border-imme-border p-2 flex flex-col items-center"
                     >
                       <FaceDisplay
                         emotion={emo}
@@ -235,28 +235,28 @@ export const ActivityDetailsScreen: React.FC<ActivityDetailsScreenProps> = ({
               {activity.contributions?.i != null && activity.contributions?.m != null ? (
                 <div className="space-y-2.5">
                   <div className="grid grid-cols-2 gap-2.5">
-                    <div className="rounded-[12px] bg-[#091B20] border border-[#254047] p-3">
-                      <span className="text-[11px] text-[#94A8AE]">
+                    <div className="rounded-[12px] bg-imme-secondary border border-imme-border p-3">
+                      <span className="text-[11px] text-imme-text2">
                         {t.details.iWestern}
                       </span>
                       <p className="text-[20px] font-bold text-[#80B9E9] mt-0.5 tabular-nums">
                         {activity.contributions.i}
-                        <span className="text-[12px] text-[#647C85] font-normal"> / 9</span>
+                        <span className="text-[12px] text-imme-muted font-normal"> / 9</span>
                       </p>
                     </div>
-                    <div className="rounded-[12px] bg-[#091B20] border border-[#254047] p-3">
-                      <span className="text-[11px] text-[#94A8AE]">
+                    <div className="rounded-[12px] bg-imme-secondary border border-imme-border p-3">
+                      <span className="text-[11px] text-imme-text2">
                         {t.details.mEastern}
                       </span>
-                      <p className="text-[20px] font-bold text-[#00E5A0] mt-0.5 tabular-nums">
+                      <p className="text-[20px] font-bold text-imme-accent mt-0.5 tabular-nums">
                         {activity.contributions.m}
-                        <span className="text-[12px] text-[#647C85] font-normal"> / 9</span>
+                        <span className="text-[12px] text-imme-muted font-normal"> / 9</span>
                       </p>
                     </div>
                   </div>
                 </div>
               ) : (
-                <p className="text-[#647C85]">{t.details.notRatedYet}</p>
+                <p className="text-imme-muted">{t.details.notRatedYet}</p>
               )}
             </Section>
           </>
@@ -266,7 +266,7 @@ export const ActivityDetailsScreen: React.FC<ActivityDetailsScreenProps> = ({
           <button
             type="button"
             onClick={onEdit}
-            className="min-h-[50px] rounded-[12px] bg-[#00E5A0] text-[#050D12] font-semibold text-[14px] flex items-center justify-center gap-2"
+            className="min-h-[50px] rounded-[12px] bg-imme-accent text-imme-on-accent font-semibold text-[14px] flex items-center justify-center gap-2"
           >
             <Edit3 className="w-4 h-4" />
             {t.details.editBtn}
@@ -274,7 +274,7 @@ export const ActivityDetailsScreen: React.FC<ActivityDetailsScreenProps> = ({
           <button
             type="button"
             onClick={() => setConfirmDelete(true)}
-            className="min-h-[50px] rounded-[12px] bg-[#10252B] border border-[#E78F89]/50 text-[#E78F89] font-semibold text-[14px] flex items-center justify-center gap-2"
+            className="min-h-[50px] rounded-[12px] bg-imme-card border border-imme-danger/50 text-imme-danger font-semibold text-[14px] flex items-center justify-center gap-2"
           >
             <Trash2 className="w-4 h-4" />
             {t.common.delete}

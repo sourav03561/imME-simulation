@@ -16,26 +16,26 @@ export const MobileScreenContainer: React.FC<MobileScreenContainerProps> = ({
   className = '',
 }) => {
   return (
-    <div className="min-h-screen w-full bg-[#02070A] flex items-center justify-center sm:p-4">
+    <div className="min-h-screen w-full bg-imme-outer flex items-center justify-center sm:p-4">
       {/* Decorative subtle radial ambient behind phone on desktop */}
       <div
         className="fixed inset-0 pointer-events-none hidden sm:block"
         style={{
           background:
-            'radial-gradient(circle at 50% 35%, rgba(0, 229, 160, 0.08), transparent 55%)',
+            'radial-gradient(circle at 50% 35%, rgb(var(--imme-accent)/0.08), transparent 55%)',
         }}
       />
 
       {/* Primary Mobile Viewport: 390 x 844 px on desktop, full responsive on mobile */}
       <div
-        className="relative w-full h-[100dvh] sm:w-[390px] sm:h-[844px] sm:max-h-[94vh] bg-[#050D12] sm:rounded-[38px] sm:border sm:border-[#254047] sm:shadow-[0_24px_80px_rgba(0,0,0,0.85),0_0_40px_rgba(0,229,160,0.08)] flex flex-col overflow-hidden"
+        className="relative w-full h-[100dvh] sm:w-[390px] sm:h-[844px] sm:max-h-[94vh] bg-imme-bg sm:rounded-[38px] sm:border sm:border-imme-border sm:shadow-[0_24px_80px_rgb(var(--imme-shadow-tint)/0.85),0_0_40px_rgb(var(--imme-accent)/0.08)] flex flex-col overflow-hidden"
       >
         {/* Subtle top ambient gradient */}
         <div
-          className="absolute top-0 inset-x-0 h-44 pointer-events-none"
+          className="absolute top-0 inset-x-0 h-44 pointer-events-none z-0"
           style={{
             background:
-              'linear-gradient(180deg, rgba(9, 27, 32, 0.9) 0%, rgba(5, 13, 18, 0) 100%)',
+              'linear-gradient(180deg, rgb(var(--imme-secondary) / 0.88) 0%, rgb(var(--imme-bg) / 0) 100%)',
           }}
         />
 
@@ -45,7 +45,7 @@ export const MobileScreenContainer: React.FC<MobileScreenContainerProps> = ({
         {header && <div className="relative z-20 shrink-0">{header}</div>}
 
         <main
-          className={`flex-1 overflow-y-auto imme-scroll overscroll-contain ${
+          className={`relative z-10 flex-1 overflow-y-auto imme-scroll overscroll-contain ${
             noPadding ? '' : 'px-[20px]'
           } ${bottomNav ? 'pb-24' : 'pb-[max(24px,env(safe-area-inset-bottom))]'} ${className}`}
         >

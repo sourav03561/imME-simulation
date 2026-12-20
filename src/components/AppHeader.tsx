@@ -20,14 +20,14 @@ export const AppHeader: React.FC<AppHeaderProps> = ({
 }) => {
   const { t } = useI18n();
   return (
-    <header className="px-[20px] py-3 flex items-center justify-between gap-3 border-b border-[#254047]/60 bg-[#050D12]/85 backdrop-blur-md">
+    <header className="px-[20px] py-3 flex items-center justify-between gap-3 border-b border-imme-border/60 bg-imme-bg/85 backdrop-blur-md">
       <div className="flex items-center gap-2.5 min-w-0">
         {onBack && (
           <button
             type="button"
             onClick={onBack}
             aria-label={t.common.back}
-            className="w-11 h-11 -ml-2 rounded-[12px] flex items-center justify-center text-[#F5F8FA] hover:bg-[#10252B] active:scale-95 transition"
+            className="w-11 h-11 -ml-2 rounded-[12px] flex items-center justify-center text-imme-text hover:bg-imme-card active:scale-95 transition"
           >
             <ChevronLeft className="w-6 h-6" />
           </button>
@@ -35,11 +35,11 @@ export const AppHeader: React.FC<AppHeaderProps> = ({
         {showLogo && !title && <ImmeLogo size="sm" />}
         {title && (
           <div className="min-w-0">
-            <h1 className="text-[18px] font-semibold text-[#F5F8FA] truncate leading-tight">
+            <h1 className="text-[18px] font-semibold text-imme-text truncate leading-tight">
               {title}
             </h1>
             {subtitle && (
-              <p className="text-[12px] text-[#94A8AE] truncate mt-0.5">{subtitle}</p>
+              <p className="text-[12px] text-imme-text2 truncate mt-0.5">{subtitle}</p>
             )}
           </div>
         )}

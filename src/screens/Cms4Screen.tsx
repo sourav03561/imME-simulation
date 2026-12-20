@@ -91,34 +91,34 @@ export const Cms4Screen: React.FC<Cms4ScreenProps> = ({
               }}
               className={`w-full p-4 rounded-[16px] border flex items-center justify-between gap-3 text-left transition ${
                 active
-                  ? 'bg-[#19363D] border-[#00E5A0] shadow-[0_0_16px_rgba(0,229,160,0.14)]'
-                  : 'bg-[#10252B] border-[#254047]'
+                  ? 'bg-imme-elevated border-imme-accent shadow-[0_0_16px_rgb(var(--imme-accent)/0.14)]'
+                  : 'bg-imme-card border-imme-border'
               }`}
             >
               <div className="flex items-center gap-3.5">
                 <div
                   className={`w-12 h-12 rounded-[14px] flex items-center justify-center shrink-0 border ${
                     active
-                      ? 'bg-[#00E5A0]/15 border-[#00E5A0]/50 text-[#00E5A0]'
-                      : 'bg-[#091B20] border-[#254047] text-[#94A8AE]'
+                      ? 'bg-imme-accent/15 border-imme-accent/50 text-imme-accent'
+                      : 'bg-imme-secondary border-imme-border text-imme-text2'
                   }`}
                 >
                   {sense.icon}
                 </div>
                 <div>
-                  <h3 className="text-[17px] font-semibold text-[#F5F8FA]">
+                  <h3 className="text-[17px] font-semibold text-imme-text">
                     {senseCopy.label}
                   </h3>
-                  <p className="text-[12px] text-[#94A8AE] mt-0.5">{senseCopy.subtitle}</p>
+                  <p className="text-[12px] text-imme-text2 mt-0.5">{senseCopy.subtitle}</p>
                 </div>
               </div>
 
               <div
                 className={`w-6 h-6 rounded-full border flex items-center justify-center shrink-0 ${
-                  active ? 'bg-[#00E5A0] border-[#00E5A0]' : 'border-[#647C85]'
+                  active ? 'bg-imme-accent border-imme-accent' : 'border-imme-muted'
                 }`}
               >
-                {active && <Check className="w-3.5 h-3.5 text-[#050D12] stroke-[3]" />}
+                {active && <Check className="w-3.5 h-3.5 text-imme-on-accent stroke-[3]" />}
               </div>
             </button>
           );
@@ -130,8 +130,8 @@ export const Cms4Screen: React.FC<Cms4ScreenProps> = ({
           onClick={markUnanswered}
           className={`w-full min-h-[48px] px-4 rounded-[12px] border text-[13px] font-medium transition ${
             value.unanswered && value.selected.length === 0
-              ? 'bg-[#19363D] border-[#94A8AE] text-[#F5F8FA]'
-              : 'bg-[#091B20] border-[#254047] text-[#94A8AE]'
+              ? 'bg-imme-elevated border-imme-text2 text-imme-text'
+              : 'bg-imme-secondary border-imme-border text-imme-text2'
           }`}
         >
           {t.cms4.leaveUnanswered}
@@ -140,7 +140,7 @@ export const Cms4Screen: React.FC<Cms4ScreenProps> = ({
         <button
           type="button"
           onClick={onContinue}
-          className="w-full min-h-[52px] rounded-[12px] bg-[#00E5A0] text-[#050D12] font-semibold text-[15px] flex items-center justify-center gap-2 shadow-[0_0_20px_rgba(0,229,160,0.28)] active:scale-[0.98] transition mt-2"
+          className="w-full min-h-[52px] rounded-[12px] bg-imme-accent text-imme-on-accent font-semibold text-[15px] flex items-center justify-center gap-2 shadow-[0_0_20px_rgb(var(--imme-accent)/0.28)] active:scale-[0.98] transition mt-2"
         >
           {continueLabel ?? t.cms4.continueToFace}
           <ArrowRight className="w-4 h-4" />

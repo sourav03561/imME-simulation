@@ -85,21 +85,21 @@ export const ActivityHistoryScreen: React.FC<ActivityHistoryScreenProps> = ({
     >
       <div className="pt-4 space-y-4">
         <div>
-          <h1 className="text-[24px] font-bold text-[#F5F8FA]">{t.history.title}</h1>
-          <p className="text-[13px] text-[#94A8AE] mt-0.5">
+          <h1 className="text-[24px] font-bold text-imme-text">{t.history.title}</h1>
+          <p className="text-[13px] text-imme-text2 mt-0.5">
             {t.history.subtitle}
           </p>
         </div>
 
         {/* Search */}
         <div className="relative">
-          <Search className="w-4 h-4 text-[#647C85] absolute left-3.5 top-1/2 -translate-y-1/2" />
+          <Search className="w-4 h-4 text-imme-muted absolute left-3.5 top-1/2 -translate-y-1/2" />
           <input
             type="search"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder={t.history.searchPlaceholder}
-            className="w-full h-[48px] pl-10 pr-4 rounded-[12px] bg-[#091B20] border border-[#254047] text-[14px] text-[#F5F8FA] placeholder:text-[#647C85] focus:outline-none focus:border-[#00E5A0]"
+            className="w-full h-[48px] pl-10 pr-4 rounded-[12px] bg-imme-secondary border border-imme-border text-[14px] text-imme-text placeholder:text-imme-muted focus:outline-none focus:border-imme-accent"
           />
         </div>
 
@@ -166,8 +166,8 @@ export const ActivityHistoryScreen: React.FC<ActivityHistoryScreenProps> = ({
                 onClick={() => setCategoryFilter(cat.id)}
                 className={`shrink-0 px-3.5 py-1.5 rounded-[10px] text-[12px] font-medium border transition ${
                   active
-                    ? 'bg-[#00E5A0]/15 border-[#00E5A0] text-[#00E5A0]'
-                    : 'bg-[#10252B] border-[#254047] text-[#94A8AE]'
+                    ? 'bg-imme-accent/15 border-imme-accent text-imme-accent'
+                    : 'bg-imme-card border-imme-border text-imme-text2'
                 }`}
               >
                 {cat.label}
@@ -196,7 +196,7 @@ export const ActivityHistoryScreen: React.FC<ActivityHistoryScreenProps> = ({
                   <button
                     type="button"
                     onClick={() => onEditActivity(act.id)}
-                    className="px-3 py-1.5 rounded-[10px] bg-[#10252B] border border-[#254047] text-[11px] font-medium text-[#00E5A0] flex items-center gap-1"
+                    className="px-3 py-1.5 rounded-[10px] bg-imme-card border border-imme-border text-[11px] font-medium text-imme-accent flex items-center gap-1"
                   >
                     <Edit3 className="w-3 h-3" />
                     {t.common.edit}
@@ -204,7 +204,7 @@ export const ActivityHistoryScreen: React.FC<ActivityHistoryScreenProps> = ({
                   <button
                     type="button"
                     onClick={() => setDeleteTargetId(act.id)}
-                    className="px-3 py-1.5 rounded-[10px] bg-[#10252B] border border-[#254047] text-[11px] font-medium text-[#E78F89] flex items-center gap-1"
+                    className="px-3 py-1.5 rounded-[10px] bg-imme-card border border-imme-border text-[11px] font-medium text-imme-danger flex items-center gap-1"
                   >
                     <Trash2 className="w-3 h-3" />
                     {t.common.delete}
