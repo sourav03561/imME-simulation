@@ -1,0 +1,54 @@
+import React, { useEffect } from 'react';
+import { X } from 'lucide-react';
+
+interface BottomSheetProps {
+  isOpen: boolean;
+  onClose: () => void;
+  title?: string;
+  children: React.ReactNode;
+}
+
+export const BottomSheet: React.FC<BottomSheetProps> = ({
+  isOpen,
+  onClose,
+  title,
+  children,
+}) => {
+  useEffect(() => {
+    if (!isOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [isOpen, onClose]);
+
+  if (!isOpen) return null;
+
+  return (
+    <div className="absolute inset-0 z-50 flex items-end justify-center bg-[#02070A]/75 backdrop-blur-sm">
+      <div className="absolute inset-0" onClick={onClose} />
+      <div className="relative z-10 w-full max-h-[85%] bg-[#091B20] border-t border-[#254047] rounded-t-[24px] flex flex-col shadow-[0_-12px_40px_rgba(0,0,0,0.7)]">
+        <div className="flex justify-center pt-3 pb-1">
+          <div className="w-10 h-1 rounded-full bg-[#254047]" />
+        </div>
+        {title && (
+          <div className="px-5 py-3 flex items-center justify-between border-b border-[#254047]/60">
+            <h3 className="text-[17px] font-semibold text-[#F5F8FA]">{title}</h3>
+            <button
+              type="button"
+              onClick={onClose}
+              aria-label="Close"
+              className="w-10 h-10 -mr-2 rounded-[12px] flex items-center justify-center text-[#94A8AE] hover:text-[#F5F8FA] hover:bg-[#10252B]"
+            >
+              <X className="w-5 h-5" />
+            </button>
+          </div>
+        )}
+        <div className="p-5 overflow-y-auto imme-scroll pb-[max(24px,env(safe-area-inset-bottom))]">
+          {children}
+        </div>
+      </div>
+    </div>
+  );
+};

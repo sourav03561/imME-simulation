@@ -1,0 +1,105 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  html,
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background-color: #03080b;
+    color: #f5f8fa;
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+/* Custom sleek scrollbar for mobile container */
+.imme-scroll::-webkit-scrollbar {
+  width: 4px;
+}
+.imme-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.imme-scroll::-webkit-scrollbar-thumb {
+  background: rgba(37, 64, 71, 0.7);
+  border-radius: 9999px;
+}
+
+select.imme-select {
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  background-image: none;
+}
+select.imme-select::-ms-expand {
+  display: none;
+}
+
+/* Range slider styling */
+input[type='range'].imme-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 8px;
+  border-radius: 9999px;
+  outline: none;
+  cursor: pointer;
+}
+
+input[type='range'].imme-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: #f5f8fa;
+  border: 3px solid var(--slider-accent, #00e5a0);
+  box-shadow: 0 0 12px rgba(0, 229, 160, 0.45);
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+input[type='range'].imme-slider::-webkit-slider-thumb:active {
+  transform: scale(1.12);
+}
+
+input[type='range'].imme-slider::-moz-range-thumb {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: #f5f8fa;
+  border: 3px solid var(--slider-accent, #00e5a0);
+  box-shadow: 0 0 12px rgba(0, 229, 160, 0.45);
+  cursor: pointer;
+}
+
+@keyframes pulseRing {
+  0%, 100% {
+    transform: scale(0.96);
+    opacity: 0.35;
+  }
+  50% {
+    transform: scale(1.04);
+    opacity: 0.7;
+  }
+}
+
+@keyframes spinSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-pulse-ring {
+  animation: pulseRing 3.2s ease-in-out infinite;
+}
+
+.animate-spin-slow {
+  animation: spinSlow 24s linear infinite;
+}

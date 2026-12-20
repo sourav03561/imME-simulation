@@ -1,0 +1,93 @@
+import React, { useState } from 'react';
+import { ChevronDown, CheckCircle2, Circle } from 'lucide-react';
+import { formatTemplate, useI18n } from '../i18n/I18nContext';
+
+interface ExpandableCmsGroupProps {
+  code: string;
+  title: string;
+  elements: string[];
+  completed: boolean;
+  summaryText?: string;
+  icon: React.ReactNode;
+  onOpenEditor: () => void;
+  defaultExpanded?: boolean;
+}
+
+export const ExpandableCmsGroup: React.FC<ExpandableCmsGroupProps> = ({
+  code,
+  title,
+  elements,
+  completed,
+  summaryText,
+  icon,
+  onOpenEditor,
+  defaultExpanded = false,
+}) => {
+  const { t } = useI18n();
+  const [expanded, setExpanded] = useState(defaultExpanded);
+
+  return (
+    <div
+      className={`bg-[#10252B] border rounded-[16px] overflow-hidden transition ${
+        completed ? 'border-[#00E5A0]/50' : 'border-[#254047]'
+      }`}
+    >
+      <button
+        type="button"
+        onClick={() => setExpanded(!expanded)}
+        className="w-full p-4 flex items-center justify-between gap-3 text-left"
+      >
+        <div className="flex items-center gap-3 min-w-0">
+          <div className="w-11 h-11 rounded-[12px] bg-[#091B20] border border-[#254047] flex items-center justify-center text-[#00E5A0] shrink-0">
+            {icon}
+          </div>
+          <div className="min-w-0">
+            <div className="flex items-center gap-2">
+              <span className="text-[11px] font-bold uppercase tracking-wider text-[#00E5A0]">
+                {code}
+              </span>
+              {completed ? (
+                <CheckCircle2 className="w-4 h-4 text-[#00E5A0]" />
+              ) : (
+                <Circle className="w-4 h-4 text-[#647C85]" />
+              )}
+            </div>
+            <h3 className="text-[16px] font-semibold text-[#F5F8FA] truncate">{title}</h3>
+            {summaryText && (
+              <p className="text-[12px] text-[#94A8AE] truncate mt-0.5">{summaryText}</p>
+            )}
+          </div>
+        </div>
+        <ChevronDown
+          className={`w-5 h-5 text-[#94A8AE] shrink-0 transition-transform ${
+            expanded ? 'rotate-180' : ''
+          }`}
+        />
+      </button>
+
+      {expanded && (
+        <div className="px-4 pb-4 pt-1 border-t border-[#254047]/60">
+          <div className="flex flex-wrap gap-1.5 my-3">
+            {elements.map((el) => (
+              <span
+                key={el}
+                className="px-2.5 py-1 rounded-[10px] bg-[#091B20] border border-[#254047] text-[12px] text-[#F5F8FA]"
+              >
+                {el}
+              </span>
+            ))}
+          </div>
+          <button
+            type="button"
+            onClick={onOpenEditor}
+            className="w-full min-h-[44px] rounded-[12px] bg-[#19363D] border border-[#00E5A0]/40 text-[14px] font-semibold text-[#00E5A0] hover:bg-[#00E5A0] hover:text-[#050D12] transition"
+          >
+            {completed
+              ? formatTemplate(t.elements.editCode, { code })
+              : formatTemplate(t.elements.completeCode, { code })}
+          </button>
+        </div>
+      )}
+    </div>
+  );
+};
